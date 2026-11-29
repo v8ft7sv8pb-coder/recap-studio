@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Recap Studio">
+<meta name="theme-color" content="#0e1014">
+<title>Recap Studio MM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="apple-touch-icon" id="touchIcon" href="">
+<style>
+:root{
+  --bg:#0e1014; --card:#171a21; --card2:#1e222b; --line:#2a2f3a; --text:#eef1f6; --muted:#9aa3b2;
+  --accent:#ff5a36; --accent2:#ffb02e; --ok:#2ecc8f; --err:#ff5470;
+  --font:"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",-apple-system,system-ui,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.7}
+body{padding:calc(env(safe-area-inset-top) + 12px) calc(env(safe-area-inset-right) + 12px) calc(env(safe-area-inset-bottom) + 40px) calc(env(safe-area-inset-left) + 12px)}
+.wrap{max-width:640px;margin:0 auto}
+header{display:flex;align-items:center;gap:12px;margin:4px 2px 14px}
+.logo{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;font-size:22px;color:#fff;flex:none}
+h1{font-size:20px;margin:0;line-height:1.2}
+.sub{color:var(--muted);font-size:12.5px;margin:2px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.card h2{font-size:15.5px;margin:0 0 10px}
+details.card>summary{list-style:none;cursor:pointer;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"▾";color:var(--muted)}
+details[open].card>summary::after{content:"▴"}
+details.card>summary+*{margin-top:12px}
+label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+input[type=text],input[type=password],input[type=url],select,textarea{
+  width:100%;background:var(--card2);color:var(--text);border:1px solid var(--line);border-radius:11px;
+  padding:10px 12px;font:inherit;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+textarea{min-height:74px;resize:vertical;line-height:1.75}
+input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.row>*,.row3>*{min-width:0}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.hint a{color:var(--accent2)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;background:var(--card2);padding:5px;border-radius:14px;border:1px solid var(--line)}
+.tabs button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:12.5px;padding:9px 2px;border-radius:10px}
+.tabs button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff}
+.modeDesc{font-size:13px;color:var(--muted);margin:10px 2px 0}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:13px;padding:13px 14px;
+  font:inherit;font-weight:700;font-size:15.5px;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-top:12px}
+.btn.sec{background:var(--card2);border:1px solid var(--line);color:var(--text)}
+.btn.small{width:auto;padding:8px 12px;font-size:13px;margin:0}
+.btn:disabled{opacity:.45}
+.filebtn{position:relative;overflow:hidden}
+.filebtn input{position:absolute;inset:0;opacity:0;font-size:100px}
+.fileinfo{font-size:13px;color:var(--text);margin-top:8px;word-break:break-all}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:14px}
+.switch input{width:46px;height:28px;-webkit-appearance:none;appearance:none;background:var(--line);border-radius:20px;position:relative;flex:none;transition:.2s}
+.switch input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}
+.switch input:checked{background:var(--ok)}
+.switch input:checked::after{left:21px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.status{display:none;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:13.5px}
+.status.show{display:block}
+.status.err{border-color:var(--err);color:#ffd0d8}
+.bar{height:6px;background:var(--line);border-radius:6px;margin-top:8px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .3s}
+.seg{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+.seghead{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.seghead select{width:auto;padding:4px 30px 4px 8px;font-size:13px;border-radius:8px}
+.x{border:0;background:transparent;color:var(--muted);font-size:18px;padding:0 4px}
+.stage{position:relative;background:#000;border-radius:12px;overflow:hidden;margin-top:10px}
+.stage canvas,.stage video{display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;background:#000}
+#vid{position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:.01;pointer-events:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.grid2 .btn{margin:0}
+.pill{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:20px;padding:2px 10px;font-size:12px;color:var(--muted);margin:6px 6px 0 0}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}
+[hidden]{display:none!important}
+.voiceRow{display:flex;gap:8px;align-items:center}
+.voiceRow select,.voiceRow input{flex:1;min-width:0}
+.res{display:flex;gap:10px;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px;margin-top:8px;align-items:flex-start}
+.res img{width:112px;height:63px;object-fit:cover;border-radius:8px;flex:none;background:#000}
+.res .t{font-weight:700;font-size:13.5px;line-height:1.5}
+.res .m{font-size:12px;color:var(--muted);line-height:1.5}
+.res .btn{margin-top:6px}
+.res.on{border-color:var(--ok)}
+.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.chip{border:1px solid var(--line);background:var(--card2);color:var(--muted);font:inherit;font-size:12px;line-height:1.35;padding:6px 4px;border-radius:10px;text-align:center}
+.chip b{display:block;font-size:13px;color:var(--text)}
+.chip.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.chip.on b{color:#fff}
+.ptabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;-webkit-overflow-scrolling:touch}
+.ptabs button{flex:none;border:1px solid var(--line);background:var(--card2);color:var(--muted);font:inherit;font-weight:700;font-size:13px;padding:6px 12px;border-radius:20px}
+.ptabs button.on{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent}
+.ptabs button.done::after{content:" ✓";color:var(--ok)}
+.ptabs button.on.done::after{color:#fff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">R</div>
+    <div>
+      <h1>Recap Studio MM</h1>
+      <p class="sub">AI နဲ့ Movie Recap · အသံထပ် · သတင်း video</p>
+    </div>
+    <span class="pill" id="netPill" style="margin:0 0 0 auto;white-space:nowrap"></span>
+  </header>
+
+  <!-- Settings -->
+  <details class="card" id="settingsCard">
+    <summary>⚙️ ဆက်တင် (Gemini API Key)</summary>
+    <div>
+      <label for="apiKey">Gemini API Key</label>
+      <input type="password" id="apiKey" placeholder="AIza..." autocomplete="off" autocapitalize="off" spellcheck="false">
+      <p class="hint">Key ကို <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> မှာ ယူနိုင်ပါတယ်။ Key ကို ဒီဖုန်းထဲမှာပဲ သိမ်းထားပြီး Google ဆီကိုသာ တိုက်ရိုက်ပို့ပါတယ်။</p>
+      <button class="btn sec" id="btnTestKey" type="button">🔑 Key စမ်းကြည့်မယ်</button>
+      <div class="row" style="margin-top:6px">
+        <div>
+          <label for="textModel">Script AI model</label>
+          <input type="text" id="textModel" list="textModels" autocapitalize="off" spellcheck="false">
+          <datalist id="textModels">
+            <option value="gemini-3.8-flash"><option value="gemini-3.7-flash"><option value="gemini-3.5-flash"><option value="gemini-2.5-flash">
+          </datalist>
+        </div>
+        <div>
+          <label for="ttsModel">အသံ (TTS) model</label>
+          <input type="text" id="ttsModel" list="ttsModels" autocapitalize="off" spellcheck="false">
+          <datalist id="ttsModels">
+            <option value="gemini-3.8-flash-tts"><option value="gemini-3.1-flash-tts-preview"><option value="gemini-2.5-flash-preview-tts">
+          </datalist>
+        </div>
+      </div>
+      <p class="hint">မြန်မာအသံအတွက် <b>gemini-3.8-flash-tts</b> ကို သုံးပါ။ Model မရရင် အခြား model တွေကို အလိုအလျောက် ပြောင်းစမ်းပါတယ်။</p>
+    </div>
+  </details>
+
+  <!-- Mode -->
+  <div class="card">
+    <div class="tabs" id="tabs">
+      <button type="button" data-mode="recap" class="on">🎬 Recap</button>
+      <button type="button" data-mode="dub">🎙 အသံထပ်</button>
+      <button type="button" data-mode="news">📰 သတင်း</button>
+      <button type="button" data-mode="split">✂️ ခွဲထုတ်</button>
+    </div>
+    <p class="modeDesc" id="modeDesc"></p>
+  </div>
+
+  <!-- Source -->
+  <div class="card">
+    <h2>① ဗီဒီယို</h2>
+    <div data-modes="recap dub news">
+    <div class="search">
+      <label for="searchQ">🔎 ဇာတ်ကား ရှာမယ်</label>
+      <div class="voiceRow">
+        <input type="text" id="searchQ" placeholder="ဥပမာ - တရုတ် ဇာတ်ကား အက်ရှင် 2025">
+        <button class="btn small" type="button" id="btnSearch">ရှာမယ်</button>
+      </div>
+      <p class="hint">AI က YouTube ပေါ်က ဇာတ်ကားတွေကို ရှာပေးမယ် (တရားဝင် channel တွေကို ဦးစားပေးပါတယ်)။ ဒါမှမဟုတ် <a id="ytSearchLink" href="https://www.youtube.com/results?search_query=chinese+movie" target="_blank" rel="noopener">YouTube မှာ ကိုယ်တိုင် ရှာပြီး</a> link ကို ကူးထည့်ပါ။</p>
+      <div id="searchResults"></div>
+    </div>
+    <label for="ytUrl">YouTube link</label>
+    <input type="url" id="ytUrl" placeholder="https://youtu.be/..." autocapitalize="off" spellcheck="false">
+    <div id="ytPreview"></div>
+    <p class="hint">YouTube link နဲ့ဆိုရင် AI က video ကို တိုက်ရိုက်ကြည့်ပြီး script နဲ့ အသံ ထုတ်ပေးမယ်။ YouTube video ကို download မဆွဲပါ — နောက်ခံပုံ + ခေါင်းစဉ် + စာတန်းထိုးပါတဲ့ ကတ် video၊ အသံဖိုင် (WAV) နဲ့ စာတန်း (SRT) ထုတ်ပေးပါမယ်။ Public video ပဲ ရပြီး Gemini free tier မှာ တစ်ရက် YouTube ၈ နာရီစာအထိ ရပါတယ်။</p>
+    <div class="switch"><span>🎨 နောက်ခံပုံကို AI နဲ့ video နဲ့ကိုက်အောင် အလိုအလျောက် ဖန်တီးမယ်</span><input type="checkbox" id="aiBg"></div>
+    <label>သို့မဟုတ် ကိုယ်တိုင် ပုံရွေးမယ် (optional)</label>
+    <div class="btn sec filebtn">🖼 ပုံ ရွေးမယ်<input type="file" id="bgFile" accept="image/*"></div>
+    <div class="fileinfo" id="bgInfo"></div>
+    <button class="btn sec" id="btnClearBg" type="button" hidden>✕ ရွေးထားတဲ့ပုံ ဖယ်မယ် (AI ပုံ ပြန်သုံးမယ်)</button>
+    <label style="margin-top:14px">သို့မဟုတ် ကိုယ့် video file (ဗီဒီယိုပုံရိပ်ပါ ထွက်ချင်ရင်)</label>
+    </div>
+    <div class="btn sec filebtn" style="margin-top:4px">📁 Video ရွေးမယ်<input type="file" id="videoFile" accept="video/*"></div>
+    <div class="fileinfo" id="fileInfo"></div>
+    <button class="btn sec small" type="button" id="btnClearFile" hidden style="margin-top:6px">✕ file ဖယ်ပြီး link ကို သုံးမယ်</button>
+    <div data-modes="recap dub news">
+    <div class="switch"><span>📦 ကော်ပီအသေး (240p) နဲ့ AI ဆီပို့မယ်</span><input type="checkbox" id="proxy"></div>
+    <p class="hint" id="proxyHint">10GB အထိ ကြီးတဲ့ file တွေအတွက်ပါ။ 1.9GB ထက်ကြီးရင် အလိုအလျောက် ဖွင့်ပါတယ်။ ကော်ပီအသေး လုပ်တာ video အရှည်ရဲ့ တစ်ဝက်လောက် ကြာပြီး (Dub mode မှာ ⅔) screen ဖွင့်ထားရပါမယ်။ Render ကတော့ မူရင်း file ကိုပဲ သုံးလို့ quality မကျပါ။</p>
+    </div>
+    <div data-modes="dub split">
+      <div class="row">
+        <div>
+          <label for="dubFrom">စမယ့် မိနစ်</label>
+          <input type="text" id="dubFrom" inputmode="decimal" placeholder="0">
+        </div>
+        <div>
+          <label for="dubTo">ဆုံးမယ့် မိနစ်</label>
+          <input type="text" id="dubTo" inputmode="decimal" placeholder="အဆုံးထိ">
+        </div>
+      </div>
+      <p class="hint">ဇာတ်ကားရဲ့ လိုတဲ့ အပိုင်းကိုပဲ ကန့်သတ်ချင်ရင် ထည့်ပါ (မထည့်ရင် အစကနေ အဆုံးထိ)။</p>
+    </div>
+  </div>
+
+  <!-- Options -->
+  <div class="card">
+    <h2>② ရွေးချယ်စရာများ</h2>
+    <div class="row" data-modes="recap dub news">
+      <div>
+        <label for="outLang">ထွက်မယ့် ဘာသာ</label>
+        <select id="outLang">
+          <option value="my">မြန်မာ</option>
+          <option value="en">English</option>
+        </select>
+      </div>
+      <div data-modes="recap news">
+        <label for="length">အရှည်</label>
+        <select id="length">
+          <option value="auto">အလိုအလျောက်</option>
+          <option value="60">၁ မိနစ်</option>
+          <option value="180">၃ မိနစ်</option>
+          <option value="300">၅ မိနစ်</option>
+          <option value="600">၁၀ မိနစ်</option>
+          <option value="900">၁၅ မိနစ်</option>
+        </select>
+      </div>
+      <div data-modes="dub">
+        <label for="origVol">မူရင်းအသံ <span id="origVolLbl"></span></label>
+        <input type="range" id="origVol" min="0" max="60" step="5">
+      </div>
+    </div>
+
+    <div data-modes="recap dub split">
+      <div class="switch" data-modes="recap dub"><span>📚 အပိုင်းခွဲ ထုတ်မယ် (Part 1, 2, 3…)</span><input type="checkbox" id="series"></div>
+      <div id="seriesOpts">
+        <div class="row3">
+          <div>
+            <label for="partLen">တစ်ပိုင်း</label>
+            <select id="partLen">
+              <option value="60">၁ မိနစ်</option>
+              <option value="120">၂ မိနစ်</option>
+              <option value="180">၃ မိနစ်</option>
+              <option value="300">၅ မိနစ်</option>
+              <option value="600">၁၀ မိနစ်</option>
+            </select>
+          </div>
+          <div data-modes="recap">
+            <label for="partCount">အပိုင်းရေ</label>
+            <select id="partCount">
+              <option value="auto">အလိုအလျောက်</option>
+              <option value="2">၂</option><option value="3">၃</option><option value="4">၄</option><option value="5">၅</option>
+              <option value="6">၆</option><option value="8">၈</option><option value="10">၁၀</option><option value="12">၁၂</option>
+              <option value="15">၁၅</option><option value="20">၂၀</option><option value="30">၃၀</option>
+            </select>
+          </div>
+          <div>
+            <label for="movieLen">ဇာတ်ကား (မိနစ်)</label>
+            <input type="text" id="movieLen" inputmode="decimal" placeholder="120">
+          </div>
+        </div>
+        <p class="hint" id="seriesHint"></p>
+        <div id="pickerBox" hidden>
+          <div class="seghead" style="margin-top:10px"><span id="pickCount"></span><span style="display:flex;gap:6px"><button class="btn sec small" type="button" id="pickAll">အကုန်ရွေး</button><button class="btn sec small" type="button" id="pickNone">အကုန်ဖြုတ်</button></span></div>
+          <div class="chips" id="chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-modes="recap news">
+      <label for="narrVoice">ပြောသူ အသံ</label>
+      <div class="voiceRow"><select id="narrVoice"></select><button class="btn sec small" type="button" data-preview="narrVoice">▶︎</button></div>
+    </div>
+    <div data-modes="dub" class="row">
+      <div>
+        <label for="maleVoice">အမျိုးသား အသံ</label>
+        <div class="voiceRow"><select id="maleVoice"></select><button class="btn sec small" type="button" data-preview="maleVoice">▶︎</button></div>
+      </div>
+      <div>
+        <label for="femaleVoice">အမျိုးသမီး အသံ</label>
+        <div class="voiceRow"><select id="femaleVoice"></select><button class="btn sec small" type="button" data-preview="femaleVoice">▶︎</button></div>
+      </div>
+    </div>
+
+    <div class="row" data-modes="recap dub news">
+      <div>
+        <label for="speed">ပြောနှုန်း</label>
+        <select id="speed">
+          <option value="normal">ပုံမှန်</option>
+          <option value="fast">မြန်</option>
+          <option value="vfast">အရမ်းမြန်</option>
+        </select>
+      </div>
+      <div>
+        <label for="tone">လေသံ</label>
+        <select id="tone"></select>
+      </div>
+    </div>
+
+    <div class="row3">
+      <div>
+        <label for="resolution">Resolution</label>
+        <select id="resolution">
+          <option value="480">480p</option>
+          <option value="720">720p</option>
+          <option value="1080">1080p</option>
+        </select>
+      </div>
+      <div>
+        <label for="aspect">အချိုး</label>
+        <select id="aspect">
+          <option value="16:9">16:9</option>
+          <option value="9:16">9:16</option>
+          <option value="1:1">1:1</option>
+        </select>
+      </div>
+      <div>
+        <label for="fit">ပုံဖြည့်</label>
+        <select id="fit">
+          <option value="contain">အပြည့်ပြ</option>
+          <option value="cover">Crop</option>
+        </select>
+      </div>
+    </div>
+    <p class="hint">480p က render အမြန်ဆုံး၊ 9:16 က TikTok/Reels အတွက်။ ထွက်မယ့် video ၂၀ မိနစ်ထက် ရှည်ရင် 480p/720p ကို သုံးပါ (1080p က ဖုန်း memory ပြည့်နိုင်)။</p>
+
+    <label for="watermark">Channel နာမည် (video ပေါ်မှာ ပြမယ်)</label>
+    <input type="text" id="watermark" placeholder="ဥပမာ - My Recap Channel">
+
+    <div class="switch" data-modes="recap dub news"><span>စာတန်းထိုး (subtitle) ထည့်မယ်</span><input type="checkbox" id="subs"></div>
+    <div class="switch" data-modes="recap dub news"><span>⚡ One-click — script မပြင်ဘဲ video အထိ တစ်ခါတည်း</span><input type="checkbox" id="oneClick"></div>
+
+    <button class="btn" id="btnGo" type="button">✨ AI Script ထုတ်မယ်</button>
+    <div class="status" id="status"><div id="statusText"></div><div class="bar"><i id="statusBar"></i></div></div>
+    <button class="btn sec" id="btnCancel" type="button" hidden>⏹ ရပ်မယ်</button>
+  </div>
+
+  <!-- Script editor -->
+  <div class="card" id="scriptCard" hidden>
+    <h2>③ Script <span style="font-weight:400;color:var(--muted);font-size:13px">— လိုသလို ပြင်လို့ရပါတယ်</span></h2>
+    <div class="ptabs" id="partTabs" hidden></div>
+    <label for="title">ခေါင်းစဉ်</label>
+    <input type="text" id="title">
+    <div id="segs"></div>
+    <div id="scriptMeta"></div>
+    <div id="bgBox" hidden style="margin-top:10px">
+      <label>🎨 AI နောက်ခံပုံ</label>
+      <div class="stage" style="margin-top:4px"><img id="bgPrev" alt="" style="width:100%;display:block;border-radius:10px"></div>
+      <div class="fileinfo" id="bgPrevInfo"></div>
+      <button class="btn sec" id="btnBg" type="button">🔄 AI ပုံအသစ် ဖန်တီးမယ်</button>
+    </div>
+    <button class="btn" id="btnRender" type="button">🎬 အသံထုတ်ပြီး Video Render မယ်</button>
+    <button class="btn sec" id="btnRenderAll" type="button" hidden>🎬 Part အားလုံး တစ်ခါတည်း Render မယ်</button>
+    <div class="grid2">
+      <button class="btn sec" id="btnWav" type="button">🎙 အသံဖိုင် (WAV)</button>
+      <button class="btn sec" id="btnSrt" type="button">📄 စာတန်း (SRT)</button>
+      <button class="btn sec" id="btnCopy" type="button">📋 Script ကူးမယ်</button>
+    </div>
+  </div>
+
+  <!-- Render -->
+  <div class="card" id="renderCard" hidden>
+    <h2>④ Render</h2>
+    <p class="hint" style="margin-top:0">Render လုပ်နေတုန်း ဒီ screen ကို ဖွင့်ထားပါ (app မပြောင်းပါနဲ့)။ Video အရှည်အတိုင်း အချိန်ယူပါတယ်။</p>
+    <div class="stage"><canvas id="cv" width="1280" height="720"></canvas></div>
+  </div>
+
+  <!-- Result -->
+  <div class="card" id="resultCard" hidden>
+    <h2>✅ ပြီးပါပြီ</h2>
+    <p class="hint" style="margin-top:0">Part တစ်ခုပြီးတိုင်း သိမ်းထားပါ — ဖုန်း memory သက်သာပါတယ်။</p>
+    <div id="resultList"></div>
+  </div>
+
+  <footer>ကိုယ်ပိုင် ဒါမှမဟုတ် သုံးခွင့်ရှိတဲ့ ဗီဒီယိုတွေနဲ့သာ အသုံးပြုပါ။<br>Powered by Google Gemini · Recap Studio MM</footer>
+</div>
+
+<video id="vid" playsinline webkit-playsinline preload="auto"></video>
+
+<script>
+'use strict';
+/* ============ helpers ============ */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const API = 'https://generativelanguage.googleapis.com';
+const TEXT_FALLBACKS = ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.5-flash', 'gemini-2.5-flash'];
+const TTS_FALLBACKS = ['gemini-3.8-flash-tts', 'gemini-3.1-flash-tts-preview', 'gemini-2.5-flash-preview-tts'];
+const FONT = '"Noto Sans Myanmar","Myanmar Sangam MN","Padauk",-apple-system,system-ui,sans-serif';
+const GAP = 0.25; // seconds of silence between narration segments
+
+const VOICES = [
+  ['Charon','M','တည်ငြိမ်'],['Puck','M','ပေါ့ပါး'],['Fenrir','M','တက်ကြွ'],['Orus','M','ခိုင်မာ'],['Iapetus','M','ကြည်လင်'],
+  ['Enceladus','M','လေသံ'],['Umbriel','M','ချောမွေ့'],['Algieba','M','နူးညံ့'],['Algenib','M','အသံဩ'],['Rasalgethi','M','သတင်းသံ'],
+  ['Alnilam','M','ပြတ်သား'],['Schedar','M','မျှတ'],['Achird','M','ဖော်ရွေ'],['Zubenelgenubi','M','ပေါ့ပေါ့ပါးပါး'],['Sadachbia','M','သွက်လက်'],['Sadaltager','M','အသိပညာ'],
+  ['Kore','F','ခိုင်မာ'],['Zephyr','F','တောက်ပ'],['Leda','F','နုပျို'],['Aoede','F','ပေါ့ပါး'],['Callirrhoe','F','အေးဆေး'],['Autonoe','F','တောက်ပ'],
+  ['Despina','F','ချောမွေ့'],['Erinome','F','ကြည်လင်'],['Laomedeia','F','တက်ကြွ'],['Achernar','F','နူးညံ့'],['Gacrux','F','ရင့်ကျက်'],
+  ['Pulcherrima','F','ရှေ့တန်း'],['Vindemiatrix','F','ညင်သာ'],['Sulafat','F','နွေးထွေး']
+];
+const TONES = {
+  auto: 'အလိုအလျောက်',
+  story: 'ဇာတ်ကြောင်းပြော (စိတ်လှုပ်ရှား)',
+  calm: 'တည်ငြိမ်',
+  news: 'သတင်းကြေညာ',
+  fun: 'ပျော်ရွှင်'
+};
+const TONE_STYLE = {
+  story: 'Engaging, dramatic movie-recap storytelling voice that builds suspense',
+  calm: 'Calm, warm and clear narration',
+  news: 'Professional, clear and confident TV news anchor delivery',
+  fun: 'Cheerful, playful and energetic delivery'
+};
+const MODE_DESC = {
+  recap: 'ရုပ်ရှင်/ဇာတ်လမ်းကို AI က ကြည့်ပြီး ကိုယ်ပိုင်စကားနဲ့ အကျဉ်းချုပ်ပြောပြမယ်။ Video file နဲ့ဆိုရင် ပြောနေတဲ့အပိုင်းနဲ့ ကိုက်တဲ့ ဗီဒီယိုအပိုင်းတွေကို အလိုအလျောက် ဖြတ်ပေါင်းပေးမယ်။ YouTube link နဲ့လည်း ရပါတယ်။',
+  dub: 'ဗီဒီယိုထဲက စကားပြောတွေကို ဘာသာပြန်ပြီး အသံအသစ်နဲ့ ထပ်ပေးမယ် (မြန်မာ → English၊ English/တရုတ်/ကိုရီးယား → မြန်မာ)။ အမျိုးသား/အမျိုးသမီး အသံ ခွဲပေးပါတယ်။',
+  news: 'YouTube link ဒါမှမဟုတ် video file ထည့်ပြီး one-click နှိပ်ရုံနဲ့ သတင်းကြေညာသံ video ထုတ်ပေးမယ်။',
+  split: 'ကိုယ့် video file ကို ၁/၂/၃/၅/၁၀ မိနစ်စီ Part တွေ ခွဲပြီး လိုချင်တဲ့ Part ကိုပဲ ရွေးထုတ်မယ် (AI မလို)။ မူရင်းအသံ ပါပြီး 9:16 စသဖြင့်လည်း ပြောင်းလို့ရ။'
+};
+
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('rsmm_' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('rsmm_' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+const S = {
+  mode: store.get('mode', 'recap'),
+  file: null, fileURL: null, duration: 0,
+  bgImg: null,
+  uploaded: null,
+  script: null,
+  busy: false, cancel: false,
+  parts: [], cur: 0, results: {}
+};
+
+function fmt(t) { t = Math.max(0, Math.round(t || 0)); const m = Math.floor(t / 60), s = t % 60; return m + ':' + String(s).padStart(2, '0'); }
+function mb(n) { return n >= 1073741824 ? (n / 1073741824).toFixed(2) + ' GB' : (n / 1048576).toFixed(n > 1e8 ? 0 : 1) + ' MB'; }
+function checkCancel() { if (S.cancel) throw new Error('ရပ်လိုက်ပါပြီ'); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+/* ============ status ============ */
+function status(msg, pct, isErr) {
+  const box = $('#status');
+  box.classList.add('show');
+  box.classList.toggle('err', !!isErr);
+  $('#statusText').textContent = msg;
+  $('#statusBar').style.width = (pct == null ? 0 : Math.max(0, Math.min(1, pct)) * 100) + '%';
+  $('#statusBar').parentElement.hidden = pct == null;
+}
+
+/* ============ options & persistence ============ */
+const OPT_IDS = ['textModel', 'ttsModel', 'outLang', 'length', 'origVol', 'narrVoice', 'maleVoice', 'femaleVoice', 'speed', 'tone', 'resolution', 'aspect', 'fit', 'watermark', 'subs', 'oneClick', 'proxy', 'series', 'partLen', 'partCount', 'aiBg'];
+const DEFAULTS = {
+  textModel: 'gemini-3.8-flash', ttsModel: 'gemini-3.8-flash-tts', outLang: 'my', length: 'auto', origVol: 10,
+  narrVoice: 'Charon', maleVoice: 'Charon', femaleVoice: 'Kore', speed: 'fast', tone: 'auto',
+  resolution: '720', aspect: '16:9', fit: 'contain', watermark: '', subs: true, oneClick: false, proxy: false, series: false, partLen: '300', partCount: 'auto', aiBg: true
+};
+const PROXY_FORCE = 1.9 * 1024 ** 3; // Gemini Files API limit is 2GB
+function opt(id) { const el = $('#' + id); return el.type === 'checkbox' ? el.checked : el.value; }
+
+function initOptions() {
+  for (const sel of ['narrVoice', 'maleVoice', 'femaleVoice']) {
+    const el = $('#' + sel);
+    const want = sel === 'maleVoice' ? 'M' : sel === 'femaleVoice' ? 'F' : null;
+    const list = want ? VOICES.filter(v => v[1] === want) : VOICES;
+    el.innerHTML = list.map(([n, g, d]) => `<option value="${n}">${n} (${g === 'M' ? '♂' : '♀'} ${d})</option>`).join('');
+  }
+  $('#tone').innerHTML = Object.entries(TONES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  const saved = store.get('opts', {});
+  for (const id of OPT_IDS) {
+    const el = $('#' + id);
+    const v = saved[id] !== undefined ? saved[id] : DEFAULTS[id];
+    if (el.type === 'checkbox') el.checked = !!v; else el.value = v;
+    if (el.tagName === 'SELECT' && el.selectedIndex < 0) el.value = DEFAULTS[id];
+    el.addEventListener('change', saveOptions);
+    el.addEventListener('input', saveOptions);
+  }
+  $('#apiKey').value = store.get('key', '');
+  $('#apiKey').addEventListener('change', () => store.set('key', $('#apiKey').value.trim()));
+  if (!$('#apiKey').value) $('#settingsCard').open = true;
+  $('#movieLen').addEventListener('input', updateLabels);
+  $('#dubFrom').addEventListener('input', updateLabels);
+  $('#dubTo').addEventListener('input', updateLabels);
+  updateLabels();
+}
+function saveOptions() {
+  const o = {};
+  for (const id of OPT_IDS) o[id] = opt(id);
+  store.set('opts', o);
+  updateLabels();
+}
+function updateLabels() {
+  $('#origVolLbl').textContent = opt('origVol') + '%';
+  $('#btnGo').textContent = opt('oneClick') ? '⚡ One-click နဲ့ Video ထုတ်မယ်' : '✨ AI Script ထုတ်မယ်';
+  $('#seriesOpts').hidden = !(opt('series') || S.mode === 'split');
+  $('#btnGo').textContent = S.mode === 'split' ? '✂️ ရွေးထားတဲ့ Part တွေ ထုတ်မယ်' : $('#btnGo').textContent;
+  const total = movieSeconds();
+  let h;
+  if (S.mode === 'split') {
+    h = `Video ကို ${+opt('partLen') / 60} မိနစ်စီ ခွဲပြီး ရွေးထားတဲ့ Part တွေကို ထုတ်မယ် — Part တစ်ခုကို ${+opt('partLen') / 60} မိနစ်လောက် ကြာပါတယ်။`;
+  } else if (S.mode === 'dub') {
+    const n = total ? Math.ceil(total / +opt('partLen')) : 0;
+    h = `မူရင်း video ကို ${+opt('partLen') / 60} မိနစ်စီ ခွဲပြီး တစ်ပိုင်းချင်း dub လုပ်မယ်` + (n ? ` — စုစုပေါင်း ${n} ပိုင်း (စမယ့်/ဆုံးမယ့် မိနစ်နဲ့ ကန့်သတ်လို့ရ)` : '') + '။';
+  } else {
+    const n = total ? (opt('partCount') === 'auto' ? autoParts(total) : +opt('partCount')) : 0;
+    h = (n ? `ဇာတ်ကားကို ${n} ပိုင်း ခွဲပြီး ` : 'ဇာတ်ကားကို အပိုင်းခွဲပြီး ') + `တစ်ပိုင်းစီ ~${+opt('partLen') / 60} မိနစ် recap video ထုတ်မယ် (Part 1 မှာ hook၊ နောက်ဆုံး Part မှာ ဇာတ်သိမ်း)။`;
+  }
+  $('#seriesHint').textContent = h + (S.file || S.mode === 'split' ? '' : ' YouTube link သုံးရင် ဇာတ်ကားအရှည်ကို ထည့်ပေးပါ။');
+  renderPicker();
+}
+/* ---- part picker ---- */
+function currentSections() {
+  if (!(opt('series') || S.mode === 'split') || S.mode === 'news') return [];
+  const total = movieSeconds(); if (!total) return [];
+  let range = null; try { range = dubRange(); } catch (e) {}
+  return planSections(S.mode, total, range);
+}
+function renderPicker() {
+  const secs = currentSections();
+  const box = $('#pickerBox');
+  box.hidden = !secs.length;
+  if (!secs.length) return;
+  const key = S.mode + '|' + secs.map(x => x.join('-')).join(',');
+  if (S.pickKey !== key) {
+    const prevMode = (S.pickKey || '').split('|')[0];
+    if (prevMode !== S.mode || !S.pick) S.pick = new Set(S.mode === 'recap' ? secs.map((_, i) => i) : [0]);
+    else S.pick = new Set([...S.pick].filter(i => i < secs.length));
+    S.pickKey = key;
+  }
+  $('#chips').innerHTML = secs.map(([a, b], i) => `<button type="button" class="chip${S.pick.has(i) ? ' on' : ''}" data-chip="${i}"><b>Part ${i + 1}</b>${fmt(a)}–${fmt(b)}</button>`).join('');
+  $('#pickCount').textContent = `${secs.length} ပိုင်းထဲက ${S.pick.size} ပိုင်း ရွေးထား`;
+}
+function pickedSections() {
+  const secs = currentSections();
+  return secs.map((sec, i) => ({ sec, i })).filter(x => S.pick && S.pick.has(x.i));
+}
+function autoParts(total) { return Math.max(2, Math.min(12, Math.round(total / 1800))); }
+function parseDur(d) {
+  d = String(d || '').trim(); if (!d) return 0;
+  if (/^\d+(:\d+){1,2}$/.test(d)) return num(d);
+  const h = +((d.match(/(\d+(?:\.\d+)?)\s*(h|hr|hour|နာရီ)/i) || [])[1] || 0);
+  const m = +((d.match(/(\d+)\s*(m|min|minute|မိနစ်)/i) || [])[1] || 0);
+  return h * 3600 + m * 60;
+}
+function movieSeconds() {
+  if (S.file && S.duration) return S.duration;
+  const m = parseFloat($('#movieLen').value);
+  return isFinite(m) && m > 0 ? m * 60 : 0;
+}
+function setMode(m) {
+  S.mode = m; store.set('mode', m);
+  setTimeout(updateLabels, 0);
+  $$('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.mode === m));
+  $$('[data-modes]').forEach(el => { el.hidden = !el.dataset.modes.split(' ').includes(m); });
+  $('#modeDesc').textContent = MODE_DESC[m];
+}
+
+/* ============ audio context & media unlock ============ */
+let AC = null;
+function getAC() {
+  if (!AC) { const C = window.AudioContext || window.webkitAudioContext; AC = new C(); }
+  return AC;
+}
+function unlockMedia() {
+  // must run synchronously inside a tap handler (iOS)
+  const ac = getAC();
+  if (ac.state !== 'running') ac.resume().catch(() => {});
+  try { const b = ac.createBuffer(1, 1, 22050); const s = ac.createBufferSource(); s.buffer = b; s.connect(ac.destination); s.start(0); } catch (e) {}
+  const v = $('#vid');
+  if (v.src) { const p = v.play(); if (p && p.then) p.then(() => v.pause()).catch(() => {}); }
+}
+
+/* ============ Gemini API ============ */
+function getKey() {
+  const k = $('#apiKey').value.trim();
+  if (!k) { $('#settingsCard').open = true; throw new Error('Gemini API Key ကို ⚙️ ဆက်တင်မှာ အရင်ထည့်ပါ'); }
+  store.set('key', k);
+  return k;
+}
+function parseErr(txt) {
+  try { const j = JSON.parse(txt); return (j.error && (j.error.message || j.error.status)) || txt.slice(0, 300); } catch (e) { return txt.slice(0, 300); }
+}
+/* ---- network resilience ---- */
+function netErr(msg) { const e = new Error(msg); e.net = true; return e; }
+async function waitOnline() {
+  if (navigator.onLine !== false) return;
+  status('📡 Internet ပြတ်နေပါတယ် — ပြန်ချိတ်မိတာနဲ့ အလိုအလျောက် ဆက်လုပ်ပါမယ်…', null);
+  while (navigator.onLine === false) { checkCancel(); await sleep(1500); }
+}
+/* Some browsers/web-views wrap fetch() and cannot pass an AbortSignal ("The object can not be cloned").
+   Try signal → plain fetch → XMLHttpRequest, and remember whichever works on this device. */
+let NET_MODE = 'signal';
+function isCloneErr(e) { return !!e && (e.name === 'DataCloneError' || /clon/i.test(String(e.message || ''))); }
+function xhrRequest(url, opts, ms) {
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest();
+    S.xhr = x;
+    x.open(opts.method || 'GET', url);
+    const h = opts.headers || {};
+    for (const k in h) x.setRequestHeader(k, h[k]);
+    x.timeout = ms;
+    x.onload = () => {
+      S.xhr = null;
+      const text = x.responseText;
+      res({
+        ok: x.status >= 200 && x.status < 300, status: x.status,
+        headers: { get: n => x.getResponseHeader(n) },
+        text: async () => text, json: async () => JSON.parse(text)
+      });
+    };
+    x.onerror = () => { S.xhr = null; rej(netErr('network error')); };
+    x.ontimeout = () => { S.xhr = null; rej(netErr('အချိန်ကုန်သွားပါတယ် (timeout)')); };
+    x.onabort = () => { S.xhr = null; rej(new Error('ရပ်လိုက်ပါပြီ')); };
+    x.send(opts.body == null ? null : opts.body);
+  });
+}
+async function fetchT(url, opts, ms) {
+  if (NET_MODE === 'signal' && typeof AbortController !== 'undefined') {
+    const ac = new AbortController();
+    let timedOut = false;
+    const t = setTimeout(() => { timedOut = true; try { ac.abort(); } catch (e) {} }, ms);
+    S.fetchAbort = ac;
+    try { return await fetch(url, { ...opts, signal: ac.signal }); }
+    catch (e) {
+      if (S.cancel) throw new Error('ရပ်လိုက်ပါပြီ');
+      if (!isCloneErr(e)) throw netErr(timedOut ? 'အချိန်ကုန်သွားပါတယ် (timeout)' : (e.message || 'network error'));
+      NET_MODE = 'plain';
+    } finally { clearTimeout(t); S.fetchAbort = null; }
+  }
+  if (NET_MODE === 'plain') {
+    let timer;
+    try {
+      return await Promise.race([fetch(url, opts), new Promise((_, rej) => { timer = setTimeout(() => rej(netErr('အချိန်ကုန်သွားပါတယ် (timeout)')), ms); })]);
+    } catch (e) {
+      if (S.cancel) throw new Error('ရပ်လိုက်ပါပြီ');
+      if (e.net) throw e;
+      if (!isCloneErr(e)) throw netErr(e.message || 'network error');
+      NET_MODE = 'xhr';
+    } finally { clearTimeout(timer); }
+  }
+  return xhrRequest(url, opts, ms);
+}
+async function gfetch(path, body, { method = 'POST', retries = 8, busyRetries = 8, label = '', timeout = 120000 } = {}) {
+  const mname = (path.match(/models\/([^:]+):/) || [])[1] || '';
+  let busy = 0;
+  const key = getKey();
+  const url = API + path + (path.includes('?') ? '&' : '?') + 'key=' + encodeURIComponent(key);
+  for (let a = 0; ; a++) {
+    checkCancel();
+    await waitOnline();
+    let r;
+    try {
+      r = await fetchT(url, { method, headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined }, timeout);
+    } catch (e) {
+      if (!e.net || a >= retries) throw e.net ? new Error('Internet ချိတ်ဆက်မှု မငြိမ်ပါ — ' + e.message + '။ ခလုတ်ကို ထပ်နှိပ်ရင် ပြီးသွားတဲ့ အဆင့်တွေကို ကျော်ပြီး ဆက်လုပ်ပါမယ်') : e;
+      const wait = Math.min(30000, 2000 * (a + 1));
+      status(`📡 ${label}ချိတ်ဆက်မှု ပြတ်သွားလို့ ${Math.round(wait / 1000)}s နေရင် ပြန်စမ်းပါမယ်… (${a + 1}/${retries})`, null);
+      await sleep(wait);
+      continue;
+    }
+    if (r.ok) {
+      try { return await r.json(); }
+      catch (e) { if (a < retries) { await sleep(2000); continue; } throw new Error('အဖြေ မပြည့်စုံပါ (internet ပြတ်သွားတာ ဖြစ်နိုင်)'); }
+    }
+    const txt = await r.text().catch(() => '');
+    const isBusy = r.status === 429 || r.status >= 500 || r.status === 408;
+    // free tier has no quota at all for this model → don't wait, switch model
+    const quotaZero = r.status === 429 && /limit:\s*0\b|free[_ ]tier.*limit.*\b0\b/i.test(txt);
+    if (isBusy && !quotaZero && busy < busyRetries) {
+      busy++;
+      const m = txt.match(/"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/);
+      const wait = Math.min(65000, m ? (parseFloat(m[1]) + 1) * 1000 : 3000 * 2 ** (busy - 1));
+      const why = r.status === 429 ? (/per day|PerDay|daily/i.test(txt) ? 'တစ်ရက်စာ quota ပြည့်နေလို့' : 'တစ်မိနစ်စာ limit ပြည့်နေလို့') : 'Google server အလုပ်များနေလို့';
+      status(`${label}${mname ? mname + ' — ' : ''}${why} ${Math.round(wait / 1000)}s စောင့်နေပါတယ်… (${busy}/${busyRetries})`, null);
+      await sleep(wait);
+      continue;
+    }
+    const err = new Error(parseErr(txt) || ('HTTP ' + r.status));
+    err.status = r.status;
+    err.busy = isBusy;
+    err.quotaZero = quotaZero;
+    err.daily = r.status === 429 && /per day|PerDay|daily/i.test(txt);
+    throw err;
+  }
+}
+
+function isModelMissing(e) { return e && (e.status === 404 || /not found|not supported|does not exist|unknown model|is not available/i.test(e.message)); }
+function uniq(a) { return [...new Set(a.filter(Boolean))]; }
+
+/* Resumable upload in 8MB chunks: a dropped connection only re-sends the current chunk,
+   and the session is remembered so tapping again later continues where it stopped. */
+const CHUNK = 8 * 1024 * 1024; // multiple of 256KB
+function xhrPost(url, headers, body, onProg, ms) {
+  return new Promise((res, rej) => {
+    const x = new XMLHttpRequest();
+    S.xhr = x;
+    x.open('POST', url);
+    for (const k in headers) x.setRequestHeader(k, headers[k]);
+    x.timeout = ms;
+    if (onProg) x.upload.onprogress = e => onProg(e.loaded);
+    x.onload = () => { S.xhr = null; res(x); };
+    x.onerror = () => { S.xhr = null; rej(netErr('network error')); };
+    x.ontimeout = () => { S.xhr = null; rej(netErr('timeout')); };
+    x.onabort = () => { S.xhr = null; rej(new Error('ရပ်လိုက်ပါပြီ')); };
+    x.send(body);
+  });
+}
+async function startUpload(file, mime) {
+  const key = getKey();
+  for (let a = 0; ; a++) {
+    await waitOnline();
+    try {
+      const r = await fetchT(`${API}/upload/v1beta/files?key=${encodeURIComponent(key)}`, {
+        method: 'POST',
+        headers: {
+          'X-Goog-Upload-Protocol': 'resumable', 'X-Goog-Upload-Command': 'start',
+          'X-Goog-Upload-Header-Content-Length': String(file.size), 'X-Goog-Upload-Header-Content-Type': mime,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ file: { display_name: (file.name || 'video').slice(0, 100) } })
+      }, 60000);
+      if (!r.ok) {
+        const t = await r.text();
+        if ((r.status >= 500 || r.status === 429) && a < 6) { await sleep(3000 * (a + 1)); continue; }
+        throw new Error('Upload စတင်လို့ မရပါ: ' + parseErr(t));
+      }
+      const u = r.headers.get('x-goog-upload-url');
+      if (!u) throw new Error('Upload URL မရပါ');
+      return u;
+    } catch (e) {
+      if (!e.net || a >= 6) throw e;
+      status(`📡 ချိတ်ဆက်မှု မငြိမ်လို့ ပြန်စမ်းနေပါတယ်… (${a + 1})`, null);
+      await sleep(3000 * (a + 1));
+    }
+  }
+}
+async function queryUpload(u) {
+  try {
+    const r = await fetchT(u, { method: 'POST', headers: { 'X-Goog-Upload-Command': 'query' } }, 30000);
+    const st = r.headers.get('x-goog-upload-status');
+    if (st === 'final') { const j = await r.json().catch(() => null); return j ? { final: j } : null; }
+    const n = r.headers.get('x-goog-upload-size-received');
+    return n != null ? { offset: +n } : null;
+  } catch (e) { return null; }
+}
+const MEM_SESS = {};
+function getSession(k) { return k.startsWith('mem:') ? MEM_SESS[k] : store.get('upsess', {})[k]; }
+function saveSession(k, v) {
+  if (k.startsWith('mem:')) { if (v) MEM_SESS[k] = v; else delete MEM_SESS[k]; return; }
+  const all = store.get('upsess', {}); if (v) all[k] = v; else delete all[k]; store.set('upsess', all);
+}
+async function uploadToGemini(file, sessKey) {
+  const mime = file.type || 'video/mp4';
+  let sess = sessKey ? getSession(sessKey) : null;
+  if (sess && (sess.size !== file.size || Date.now() - sess.t > 5 * 24 * 3600e3)) sess = null;
+  if (sess) {
+    const q = await queryUpload(sess.url);
+    if (q && q.final) sess.done = q.final;
+    else if (q && q.offset != null) sess.offset = q.offset;
+    if (sess.offset) status(`ရပ်ခဲ့တဲ့နေရာ (${mb(sess.offset)}) ကနေ upload ဆက်တင်ပါမယ်…`, sess.offset / file.size);
+  } else {
+    sess = { url: await startUpload(file, mime), offset: 0, size: file.size, t: Date.now() };
+  }
+  if (sessKey) saveSession(sessKey, { url: sess.url, offset: sess.offset, size: sess.size, t: sess.t });
+  let info = sess.done || null, fails = 0;
+  const t0 = performance.now(), off0 = sess.offset;
+  while (!info) {
+    checkCancel();
+    const end = Math.min(file.size, sess.offset + CHUNK);
+    const last = end >= file.size;
+    try {
+      await waitOnline();
+      const x = await xhrPost(sess.url,
+        { 'X-Goog-Upload-Command': last ? 'upload, finalize' : 'upload', 'X-Goog-Upload-Offset': String(sess.offset) },
+        file.slice(sess.offset, end),
+        loaded => {
+          const done = sess.offset + loaded, el = (performance.now() - t0) / 1000;
+          const speed = el > 1 ? (done - off0) / el : 0;
+          const eta = speed > 0 ? (file.size - done) / speed : 0;
+          status(`Video ကို Gemini ဆီ upload တင်နေပါတယ်… ${Math.round(done / file.size * 100)}% (${mb(done)} / ${mb(file.size)}${speed ? ` · ${(speed / 1048576).toFixed(1)} MB/s · ကျန် ~${fmt(eta)}` : ''})`, done / file.size);
+        }, 180000);
+      if (x.status >= 200 && x.status < 300) {
+        if (last) info = JSON.parse(x.responseText);
+        else { sess.offset = end; if (sessKey) saveSession(sessKey, { url: sess.url, offset: sess.offset, size: sess.size, t: sess.t }); }
+        fails = 0;
+        continue;
+      }
+      if (x.status === 0 || x.status >= 500 || x.status === 429 || x.status === 408) throw netErr('HTTP ' + x.status);
+      // offset mismatch or expired session
+      const q = await queryUpload(sess.url);
+      if (q && q.final) { info = q.final; break; }
+      if (q && q.offset != null && fails < 3) { sess.offset = q.offset; fails++; continue; }
+      if (sessKey) saveSession(sessKey, null);
+      throw new Error('Upload မအောင်မြင်ပါ (' + x.status + '): ' + parseErr(x.responseText) + ' — ခလုတ်ကို ထပ်နှိပ်ပါ');
+    } catch (e) {
+      if (!e.net) throw e;
+      fails++;
+      if (fails > 15) throw new Error('Internet မငြိမ်လို့ upload မပြီးသေးပါ — ခလုတ်ကို ထပ်နှိပ်ရင် ' + mb(sess.offset) + ' ကနေ ဆက်တင်ပါမယ်');
+      const wait = Math.min(30000, 2000 * fails);
+      status(`📡 ချိတ်ဆက်မှု ပြတ်သွားလို့ ${Math.round(wait / 1000)}s နေရင် ဆက်တင်ပါမယ်… (${mb(sess.offset)} ပြီးပြီ)`, sess.offset / file.size);
+      await sleep(wait);
+      await waitOnline();
+      const q = await queryUpload(sess.url);
+      if (q && q.final) info = q.final;
+      else if (q && q.offset != null) sess.offset = q.offset;
+    }
+  }
+  if (sessKey) saveSession(sessKey, null);
+  let f = info.file || info;
+  let n = 0;
+  while (f.state === 'PROCESSING') {
+    checkCancel();
+    status('Gemini က video ကို ပြင်ဆင်နေပါတယ်… ' + '•'.repeat(1 + (n++ % 3)), null);
+    await sleep(4000);
+    f = await gfetch('/v1beta/' + f.name, null, { method: 'GET', timeout: 30000 });
+  }
+  if (f.state === 'FAILED') throw new Error('Gemini က video ကို ဖတ်လို့ မရပါ (format မထောက်ပံ့တာ ဖြစ်နိုင်)');
+  return f;
+}
+
+/* Low-res proxy: replays the original on the phone at higher speed and records a small 240p copy
+   for the AI. Times in the proxy = original time / speed, so AI timestamps are multiplied back. */
+async function makeProxy(speed) {
+  const v = $('#vid');
+  await ensureMeta(v);
+  const total = v.duration || S.duration;
+  if (!total) throw new Error('Video ကို ဖတ်လို့ မရပါ (format မထောက်ပံ့တာ ဖြစ်နိုင်)');
+  const sw = v.videoWidth || 16, sh = v.videoHeight || 9, short = 240;
+  let W, H;
+  if (sw >= sh) { H = short; W = Math.round(sw / sh * short); } else { W = short; H = Math.round(sh / sw * short); }
+  W &= ~1; H &= ~1;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const ac = getAC();
+  if (ac.state !== 'running') await ac.resume().catch(() => {});
+  const dest = ac.createMediaStreamDestination();
+  const mes = getMES(ac, v);
+  try { mes.disconnect(); } catch (e) {}
+  mes.connect(dest);
+  v.muted = false;
+  try { v.preservesPitch = true; v.webkitPreservesPitch = true; } catch (e) {}
+  const vs = cv.captureStream(15);
+  const mime = pickMime();
+  const rec = new MediaRecorder(new MediaStream([...vs.getVideoTracks(), ...dest.stream.getAudioTracks()]),
+    mime ? { mimeType: mime, videoBitsPerSecond: 280000, audioBitsPerSecond: 48000 } : {});
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(r => { rec.onstop = r; });
+  // keep proxy time in step with the source if the video stalls
+  const onWait = () => { try { if (rec.state === 'recording') rec.pause(); } catch (e) {} };
+  const onPlay = () => { try { if (rec.state === 'paused') rec.resume(); } catch (e) {} };
+  v.addEventListener('waiting', onWait); v.addEventListener('playing', onPlay);
+  let wake = null;
+  try { if (navigator.wakeLock) wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+  const w0 = performance.now();
+  try {
+    v.pause(); await seek(v, 0);
+    ctx.drawImage(v, 0, 0, W, H);
+    v.playbackRate = speed;
+    rec.start(2000);
+    await v.play();
+    while (!(v.ended || v.currentTime >= total - 0.05)) {
+      checkCancel();
+      if (v.paused && !v.ended) { await v.play().catch(() => {}); }
+      ctx.drawImage(v, 0, 0, W, H);
+      const p = v.currentTime / total;
+      const el = (performance.now() - w0) / 1000;
+      const eta = p > 0.01 ? el / p - el : (total - v.currentTime) / speed;
+      status(`AI အတွက် ကော်ပီအသေး လုပ်နေပါတယ်… ${Math.round(p * 100)}% (ကျန်ချိန် ~${fmt(eta)}) — screen ဖွင့်ထားပါ`, p);
+      await sleep(66);
+    }
+  } finally {
+    v.removeEventListener('waiting', onWait); v.removeEventListener('playing', onPlay);
+    v.pause(); v.playbackRate = 1;
+    if (rec.state !== 'inactive') rec.stop();
+    await stopped;
+    vs.getTracks().forEach(t => t.stop());
+    try { mes.disconnect(); } catch (e) {}
+    try { wake && wake.release(); } catch (e) {}
+  }
+  const type = (rec.mimeType || mime || 'video/mp4').split(';')[0];
+  const blob = new Blob(chunks, { type });
+  if (!blob.size) throw new Error('ကော်ပီအသေး လုပ်လို့ မရပါ');
+  return new File([blob], 'proxy.' + (/webm/.test(type) ? 'webm' : 'mp4'), { type });
+}
+function useProxy() { return !!S.file && (opt('proxy') || S.file.size > PROXY_FORCE); }
+async function ensureUploaded() {
+  const file = S.file;
+  const proxy = useProxy();
+  const speed = proxy ? (S.mode === 'dub' ? 1.5 : 2) : 1;
+  const id = [file.name, file.size, file.lastModified, speed].join('|');
+  if (S.uploaded && S.uploaded.id === id && Date.now() - S.uploaded.t < 40 * 3600e3) return S.uploaded;
+  // remembered from an earlier visit (survives a page reload)?
+  const saved = store.get('upl', {})[id];
+  if (saved && Date.now() - saved.t < 40 * 3600e3) {
+    try {
+      status('အရင်က upload တင်ထားတာကို စစ်နေပါတယ်…', null);
+      const f = await gfetch('/v1beta/' + saved.f.name, null, { method: 'GET', retries: 3, timeout: 30000 });
+      if (f && f.state === 'ACTIVE') { S.uploaded = { ...saved, id, f }; status('✔ အရင် upload ကို ပြန်သုံးပါမယ် (upload ထပ်မတင်ရပါ)', 1); return S.uploaded; }
+    } catch (e) { if (S.cancel) throw e; }
+  }
+  let f;
+  if (proxy) {
+    let pf = S.proxyCache && S.proxyCache.id === id ? S.proxyCache.file : null;
+    if (!pf) { pf = await makeProxy(speed); S.proxyCache = { id, file: pf }; }
+    status(`ကော်ပီအသေး ရပါပြီ (${mb(pf.size)}) — upload တင်နေပါတယ်…`, 0);
+    f = await uploadToGemini(pf, 'mem:' + id); // proxy bytes live only in memory, so its upload session does too
+  } else {
+    f = await uploadToGemini(file, id);
+  }
+  S.uploaded = { id, f, t: Date.now(), factor: speed };
+  const all = store.get('upl', {});
+  for (const k in all) if (Date.now() - all[k].t > 40 * 3600e3) delete all[k];
+  all[id] = { f: { name: f.name, uri: f.uri, mimeType: f.mimeType }, t: S.uploaded.t, factor: speed };
+  store.set('upl', all);
+  return S.uploaded;
+}
+
+function extractJSON(text) {
+  if (!text) throw new Error('AI ဆီက အဖြေ မရပါ');
+  let t = text.trim().replace(/^```(?:json)?/i, '').replace(/```$/, '').trim();
+  try { return JSON.parse(t); } catch (e) {}
+  const a = t.indexOf('{'), b = t.lastIndexOf('}');
+  if (a >= 0 && b > a) { try { return JSON.parse(t.slice(a, b + 1)); } catch (e) {} }
+  throw new Error('AI ရဲ့ အဖြေကို ဖတ်လို့ မရပါ — ထပ်စမ်းကြည့်ပါ');
+}
+/* script results are cached (memory + this phone's storage), so a retry after a dropped
+   connection skips every step that already finished */
+function hashStr(str) { let h = 5381; for (let i = 0; i < str.length; i++) h = ((h << 5) + h + str.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + str.length.toString(36); }
+const GEN_MEM = {};
+async function generateJSON(parts, prompt) {
+  const key = 'gc_' + hashStr(JSON.stringify(parts) + '\u0000' + prompt + '\u0000' + opt('textModel'));
+  if (GEN_MEM[key]) return JSON.parse(GEN_MEM[key]);
+  const saved = store.get(key, null);
+  if (saved && Date.now() - saved.t < 40 * 3600e3) { GEN_MEM[key] = saved.v; return JSON.parse(saved.v); }
+  const js = await generateJSONRaw(parts, prompt);
+  const v = JSON.stringify(js);
+  GEN_MEM[key] = v;
+  const idx = store.get('gc_idx', []);
+  idx.push(key);
+  while (idx.length > 120) { try { localStorage.removeItem('rsmm_' + idx.shift()); } catch (e) {} }
+  store.set('gc_idx', idx);
+  store.set(key, { t: Date.now(), v });
+  return js;
+}
+async function generateJSONRaw(parts, prompt) {
+  const models = uniq([opt('textModel').trim(), ...TEXT_FALLBACKS]);
+  const skip = new Set();
+  let lastErr;
+  // round 1: short waits, hop to the next model when one is busy/out of quota; round 2: wait longer
+  for (let round = 0; round < 2; round++) {
+    for (const model of models) {
+      if (skip.has(model)) continue;
+      for (const lowRes of [true, false]) {
+        const gc = { responseMimeType: 'application/json', temperature: 0.8 };
+        if (lowRes) gc.mediaResolution = 'MEDIA_RESOLUTION_LOW';
+        try {
+          const r = await gfetch(`/v1beta/models/${model}:generateContent`, {
+            contents: [{ role: 'user', parts: [...parts, { text: prompt }] }],
+            generationConfig: gc
+          }, { label: 'Script: ', timeout: 600000, busyRetries: round === 0 ? 1 : 6 });
+          const c = r.candidates && r.candidates[0];
+          if (!c) throw new Error('AI က အဖြေမပေးပါ' + (r.promptFeedback && r.promptFeedback.blockReason ? ' (' + r.promptFeedback.blockReason + ')' : ''));
+          const text = ((c.content && c.content.parts) || []).filter(p => p.text && !p.thought).map(p => p.text).join('');
+          if (!text && c.finishReason) throw new Error('AI က ရပ်သွားပါတယ် (' + c.finishReason + ')');
+          if (model !== opt('textModel').trim()) status(`✔ ${model} နဲ့ ရေးပြီးပါပြီ`, null);
+          return extractJSON(text);
+        } catch (e) {
+          lastErr = e;
+          if (isModelMissing(e) || e.quotaZero || e.daily) { skip.add(model); break; }
+          if (e.busy) { const nx = models.find(m => m !== model && !skip.has(m)); if (nx) status(`${model} အလုပ်များနေလို့ ${nx} နဲ့ ပြောင်းစမ်းနေပါတယ်…`, null); break; }
+          if (lowRes && e.status === 400 && /media|resolution/i.test(e.message)) continue; // retry without mediaResolution
+          throw e;
+        }
+      }
+    }
+    if (skip.size >= models.length) break;
+  }
+  if (lastErr && (lastErr.busy || lastErr.quotaZero)) {
+    throw new Error('Gemini free quota ပြည့်နေပါတယ် (model အားလုံး)။ ခဏနေ (သို့) မနက်ဖြန် ပြန်စမ်းပါ — ပြီးသွားတဲ့ အဆင့်တွေကို မှတ်ထားလို့ ဆက်လုပ်ပါမယ်။ မကြာခဏ ဖြစ်ရင် aistudio.google.com မှာ billing ဖွင့်ပါ');
+  }
+  throw lastErr || new Error('Model မရပါ');
+}
+
+/* ============ TTS ============ */
+function b64ToBytes(b64) { const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+async function bytesToBuffer(bytes, mime) {
+  const ac = getAC();
+  const isWav = /wav/i.test(mime || '') || (bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46);
+  if (isWav || /mp3|mpeg|ogg|aac/i.test(mime || '')) {
+    const ab = bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength);
+    return await new Promise((res, rej) => { const p = ac.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); });
+  }
+  const rate = +(((mime || '').match(/rate=(\d+)/) || [])[1] || 24000);
+  const n = bytes.byteLength >> 1;
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, n * 2);
+  const buf = ac.createBuffer(1, Math.max(1, n), rate);
+  const ch = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) ch[i] = dv.getInt16(i * 2, true) / 32768;
+  return buf;
+}
+function trimSilence(buf) {
+  const ac = getAC();
+  const d = buf.getChannelData(0), th = 0.008, pad = Math.round(buf.sampleRate * 0.06);
+  let a = 0, b = d.length - 1;
+  while (a < d.length && Math.abs(d[a]) < th) a++;
+  while (b > a && Math.abs(d[b]) < th) b--;
+  a = Math.max(0, a - pad); b = Math.min(d.length - 1, b + pad);
+  if (b - a < buf.sampleRate * 0.2) return buf;
+  const out = ac.createBuffer(1, b - a + 1, buf.sampleRate);
+  out.getChannelData(0).set(d.subarray(a, b + 1));
+  return out;
+}
+function styleFor(mode) {
+  let tone = opt('tone');
+  if (tone === 'auto') tone = mode === 'news' ? 'news' : mode === 'dub' ? 'calm' : 'story';
+  let s = mode === 'dub' ? 'Natural, expressive voice acting that matches the emotion of the scene' : TONE_STYLE[tone];
+  const sp = opt('speed');
+  if (sp === 'fast') s += '; speak at a brisk, fast pace';
+  if (sp === 'vfast') s += '; speak quickly at a very fast pace with short pauses';
+  const lang = opt('outLang') === 'my' ? 'Burmese (Myanmar)' : 'English';
+  return s + '. Language: ' + lang + '.';
+}
+let TTS_OK_MODEL = null;
+async function tts(text, voice, style) {
+  const models = uniq([TTS_OK_MODEL, opt('ttsModel').trim(), ...TTS_FALLBACKS]);
+  let lastErr;
+  for (const model of models) {
+    const legacy = /2\.5|3\.1/.test(model);
+    const variants = legacy ? [{ text: `${style}\nRead the following text aloud exactly:\n${text}` }] : [{ text, speech_metadata: { style } }, { text }];
+    for (const part of variants) {
+      try {
+        const r = await gfetch(`/v1beta/models/${model}:generateContent`, {
+          contents: [{ role: 'user', parts: [part] }],
+          generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } }
+        }, { label: 'အသံ: ' });
+        const parts = (r.candidates && r.candidates[0] && r.candidates[0].content && r.candidates[0].content.parts) || [];
+        const p = parts.find(x => x.inlineData || x.inline_data);
+        if (!p) throw new Error('အသံ မထွက်လာပါ' + (r.candidates && r.candidates[0] ? ' (' + r.candidates[0].finishReason + ')' : ''));
+        const d = p.inlineData || p.inline_data;
+        const buf = await bytesToBuffer(b64ToBytes(d.data), d.mimeType || d.mime_type);
+        TTS_OK_MODEL = model;
+        return trimSilence(buf);
+      } catch (e) {
+        lastErr = e;
+        if (isModelMissing(e)) break;
+        if (e.quotaZero || e.daily) throw new Error('အသံ (TTS) ရဲ့ Gemini free quota ပြည့်နေပါတယ် — ခဏနေ (သို့) မနက်ဖြန် ပြန်စမ်းပါ။ ပြီးပြီးသား အသံတွေကို မှတ်ထားလို့ ကျန်တာပဲ ဆက်ထုတ်ပါမယ်');
+        if (e.status === 400 && part.speech_metadata) continue; // schema not accepted → plain text
+        throw e;
+      }
+    }
+  }
+  throw lastErr || new Error('TTS model မရပါ');
+}
+async function pool(items, n, fn) {
+  let i = 0;
+  const worker = async () => { while (i < items.length) { const k = i++; await fn(items[k], k); } };
+  await Promise.all(Array.from({ length: Math.min(n, items.length) }, worker));
+}
+
+/* ============ prompts ============ */
+function langSpec(code) {
+  return code === 'my'
+    ? 'Burmese (Myanmar language). Write ONLY in standard Myanmar Unicode script (never Zawgyi). Use natural, fluent, colloquial spoken Burmese like popular Myanmar YouTubers use, with correct spelling'
+    : 'English. Use natural, fluent, conversational spoken English';
+}
+function targetSeconds(mode) {
+  const L = opt('length');
+  if (L !== 'auto') return +L;
+  const d = S.file ? S.duration : 0;
+  if (mode === 'news') return d ? Math.round(Math.min(240, Math.max(45, d * 0.5))) : 120;
+  return d ? Math.round(Math.min(900, Math.max(60, d * 0.12))) : 300;
+}
+function buildPrompt(mode, hasClips, factor, range, sec) {
+  factor = factor || 1;
+  const lang = langSpec(opt('outLang'));
+  let dur = S.file && S.duration ? ` (the video is about ${Math.round(S.duration / factor)} seconds long)` : '';
+  if (factor > 1) dur += `. Note: this file is a ${factor}x sped-up preview copy; give every time exactly as it appears in THIS file`;
+  if (range) dur += range[1] >= 1e8 ? `. Work ONLY on the part of this file from ${Math.round(range[0] / factor)} seconds to the end. Give every time measured from the start of the FULL file` : `. Work ONLY on the part of this file from ${Math.round(range[0] / factor)} to ${Math.round(range[1] / factor)} seconds. Give every time measured from the start of the FULL file (between ${Math.round(range[0] / factor)} and ${Math.round(range[1] / factor)})`;
+  const clipRule = hasClips
+    ? `For every segment, pick the part of the source video that best shows what is being said: "clip_start" and "clip_end" in seconds from the beginning of the video (clip length 4-15 seconds, inside the video). Clips should follow the order of the story and should not repeat.`
+    : `Set "clip_start" and "clip_end" to the approximate time (seconds) in the video that the segment talks about.`;
+  if (mode === 'dub') {
+    return `You are a professional dubbing translator. Watch and listen to this entire video${dur}.
+For EVERY spoken line (dialogue or narration) give its "start" and "end" time in seconds and translate it into ${lang}.
+Rules:
+- The translation must sound natural when spoken and must be short enough to be spoken in about the same time as the original line.
+- Keep people's names. Keep meaning and emotion.
+- "speaker": the gender of the speaker, exactly "male" or "female".
+- Skip song lyrics, music and non-speech sounds.
+- Merge very short consecutive lines from the same speaker.
+- Cover the whole video in chronological order.
+Return ONLY JSON: {"title": string, "segments": [{"start": number, "end": number, "speaker": "male"|"female", "text": string}]}`;
+  }
+  if (sec && mode === 'recap') {
+    const L = +opt('partLen'), nS = Math.max(4, Math.round(L / 10));
+    const pos = sec.i === 0 ? 'This is PART 1: open with a strong hook and introduce the main characters.'
+      : sec.i === sec.n - 1 ? 'This is the FINAL part: continue from the story so far and finish the story with the ending and a satisfying closing line.'
+      : 'This is a middle part: continue directly from the story so far (do not re-introduce everything) and end with a suspenseful cliffhanger line that makes viewers want the next part.';
+    return `You are an expert movie-recap scriptwriter making a ${sec.n}-part recap series of a movie${dur}.
+This request is for PART ${sec.i + 1} of ${sec.n}. ${pos}
+Story so far (from previous parts): ${sec.summary || '(this is the beginning of the movie)'}
+Write the recap narration ONLY for this section of the movie, in ${lang}, in chronological order, in your own words (third person), like a popular movie-recap YouTuber. Do not copy long dialogue.
+Target spoken length: about ${L} seconds (about ${nS} segments). Each segment is 1-3 sentences (5-15 seconds when spoken).
+${clipRule}
+Also write "summary": a short English summary (max 150 words) of the whole story from the beginning of the movie up to the end of this section, with the main character names.
+Return ONLY JSON: {"title": string (catchy title for the movie recap, same language as the narration), "summary": string, "segments": [{"clip_start": number, "clip_end": number, "text": string}]}`;
+  }
+  const target = targetSeconds(mode);
+  const nSeg = Math.max(4, Math.round(target / 10));
+  if (mode === 'news') {
+    return `You are a news writer and anchor for a news channel. Watch and listen to this video${dur} carefully.
+Write a clear, accurate, neutral news report in ${lang}, based ONLY on what is reported in the video. Do not invent facts, names, places or numbers.
+Structure: a strong lead sentence with the most important fact, then the details and context, then a short closing sentence.
+Target spoken length: about ${target} seconds in total (about ${nSeg} segments). Each segment is 1-3 sentences (5-15 seconds when spoken).
+${clipRule}
+Return ONLY JSON: {"title": string (short news headline in the same language), "segments": [{"clip_start": number, "clip_end": number, "text": string}]}`;
+  }
+  return `You are an expert movie-recap scriptwriter. Watch this entire video${dur} carefully, including dialogue and visuals.
+Write an original recap narration in ${lang}.
+- Retell the story in chronological order in your own words (third person), like a popular movie-recap YouTuber.
+- Open with a strong hook, build suspense, and finish with a satisfying closing line.
+- Do not copy long dialogue. Explain who the characters are when they first appear.
+Target spoken length: about ${target} seconds in total (about ${nSeg} segments). Each segment is 1-3 sentences (5-15 seconds when spoken).
+${clipRule}
+Return ONLY JSON: {"title": string (catchy title in the same language), "segments": [{"clip_start": number, "clip_end": number, "text": string}]}`;
+}
+function normYouTube(u) {
+  u = (u || '').trim();
+  if (!u) return null;
+  let id = null;
+  try {
+    const url = new URL(u);
+    if (/youtu\.be$/.test(url.hostname)) id = url.pathname.slice(1).split('/')[0];
+    else if (/youtube\.com$/.test(url.hostname.replace(/^www\.|^m\./, ''))) {
+      id = url.searchParams.get('v') || (url.pathname.match(/\/(?:shorts|live|embed)\/([\w-]{6,})/) || [])[1];
+    }
+  } catch (e) {}
+  if (!id || !/^[\w-]{6,}$/.test(id)) return null;
+  return 'https://www.youtube.com/watch?v=' + id;
+}
+function num(x) { const n = typeof x === 'number' ? x : parseFloat(String(x).replace(/[^\d.:]/g, '')); if (typeof x === 'string' && x.includes(':')) { return x.split(':').reduce((a, p) => a * 60 + (parseFloat(p) || 0), 0); } return isFinite(n) ? n : 0; }
+function normalizeScript(js, mode, hasClips, o) {
+  o = o || {};
+  const factor = o.factor || 1, range = o.range || null, clip = o.clip || null;
+  const raw = (Array.isArray(js) ? js : (js.segments || js.lines || [])).filter(s => s && typeof s === 'object');
+  const dur = (S.file && S.duration) || 1e9;
+  const k1 = mode === 'dub' ? 'start' : 'clip_start', k2 = mode === 'dub' ? 'end' : 'clip_end';
+  // Times may come back relative to the clipped part instead of the full file: detect and shift.
+  let shift = 0;
+  if (clip && raw.length) {
+    const A = clip[0] / factor, B = Math.min(clip[1], 1e8) / factor;
+    const ts = raw.flatMap(s => [num(s[k1]), num(s[k2])]);
+    if (A > 1 && Math.max(...ts) <= (B - A) + 5 && Math.min(...ts) < A - 1) shift = A;
+  }
+  const T = x => (num(x) + shift) * factor;
+  let segs = raw.map(s => {
+    const text = String(s.text || s.narration || s.translation || '').trim();
+    if (mode === 'dub') {
+      const st = Math.max(0, Math.min(dur, T(s.start))), en = Math.max(st + 0.3, Math.min(dur, T(s.end)));
+      return { start: st, end: en, speaker: /f/i.test(String(s.speaker || '')) ? 'female' : 'male', text };
+    }
+    const lo = o.section ? o.section[0] : 0, hi = Math.min(dur, o.section ? o.section[1] : dur);
+    let cs = Math.max(lo, Math.min(Math.max(lo, hi - 2), T(s.clip_start)));
+    let ce = Math.min(hi, T(s.clip_end));
+    if (!(ce > cs + 0.5)) ce = Math.min(hi, cs + 8);
+    return { cs, ce, text };
+  }).filter(s => s.text);
+  if (mode === 'dub') {
+    segs.sort((a, b) => a.start - b.start);
+    if (range) segs = segs.filter(s => s.start >= range[0] - 1 && s.start < range[1]);
+  }
+  if (!segs.length && !o.allowEmpty) throw new Error('AI က script မထုတ်ပေးနိုင်ပါ — ထပ်စမ်းကြည့်ပါ');
+  return { title: String(js.title || js.headline || '').trim(), mode, hasClips, range: mode === 'dub' ? range : null, segments: segs };
+}
+function dubRange() {
+  if (S.mode !== 'dub' && S.mode !== 'split') return null;
+  const a = parseFloat($('#dubFrom').value), b = parseFloat($('#dubTo').value);
+  const dur = (S.file && S.duration) || Infinity;
+  const from = isFinite(a) && a > 0 ? Math.min(a * 60, dur) : 0;
+  const to = isFinite(b) && b > 0 ? Math.min(b * 60, dur) : dur;
+  if (from === 0 && to === dur) return null;
+  if (!(to > from + 5)) throw new Error('စမယ့်/ဆုံးမယ့် မိနစ် မှားနေပါတယ်');
+  return [from, isFinite(to) ? to : 1e9];
+}
+
+/* ============ main steps ============ */
+async function getSource() {
+  if (S.file) {
+    const up = await ensureUploaded();
+    const f = up.f;
+    return { fd: { mime_type: f.mimeType || S.file.type || 'video/mp4', file_uri: f.uri }, factor: up.factor || 1, hasClips: true, total: S.duration };
+  }
+  const raw = $('#ytUrl').value.trim();
+  const yt = normYouTube(raw);
+  if (!raw) throw new Error('Video file ရွေးပါ ဒါမှမဟုတ် YouTube link ထည့်ပါ');
+  if (!yt) throw new Error('YouTube link မှန်မှန် ထည့်ပါ');
+  return { fd: { file_uri: yt }, factor: 1, hasClips: false, total: movieSeconds() };
+}
+function clipPart(src, a, b) {
+  const p = { file_data: src.fd };
+  if (a != null) {
+    p.videoMetadata = { startOffset: Math.max(0, Math.floor(a / src.factor)) + 's' };
+    if (b != null && b < 1e8) p.videoMetadata.endOffset = Math.ceil(b / src.factor) + 's';
+  }
+  return p;
+}
+function planSections(mode, total, range) {
+  const L = +opt('partLen');
+  if (mode === 'dub' || mode === 'split') {
+    const a = range ? range[0] : 0, b = range ? Math.min(range[1], total) : total;
+    const out = [];
+    for (let t = a; t < b - 5; t += L) out.push([t, Math.min(b, t + L)]);
+    return out;
+  }
+  const n = opt('partCount') === 'auto' ? autoParts(total) : +opt('partCount');
+  const sec = total / n;
+  return Array.from({ length: n }, (_, i) => [i * sec, (i + 1) * sec]);
+}
+function clearResults() {
+  for (const k in S.results) URL.revokeObjectURL(S.results[k].url);
+  S.results = {};
+  renderResultList();
+}
+async function makeScript() {
+  const mode = S.mode;
+  const series = opt('series') && mode !== 'news';
+  const range = dubRange();
+  const src = await getSource();
+  S.parts = []; S.cur = 0; S.script = null;
+  clearResults();
+  if (!series) {
+    status('AI က video ကိုကြည့်ပြီး script ရေးနေပါတယ်… (video ရှည်ရင် မိနစ်အနည်းငယ် ကြာနိုင်ပါတယ်)', null);
+    const part = range ? clipPart(src, range[0], range[1]) : clipPart(src);
+    const js = await generateJSON([part], buildPrompt(mode, src.hasClips, src.factor, range));
+    checkCancel();
+    S.parts.push({ label: '', script: normalizeScript(js, mode, src.hasClips, { factor: src.factor, range, clip: range }) });
+  } else {
+    if (!src.total) throw new Error('အပိုင်းခွဲဖို့ ဇာတ်ကားအရှည် (မိနစ်) ကို ထည့်ပါ');
+    const secs = planSections(mode, src.total, range);
+    if (!secs.length) throw new Error('အပိုင်းခွဲလို့ မရပါ — အရှည်/မိနစ် တွေကို စစ်ပါ');
+    const picked = pickedSections();
+    if (!picked.length) throw new Error('ထုတ်ချင်တဲ့ Part ကို အနည်းဆုံး တစ်ခု ရွေးပါ');
+    let summary = '', title = '';
+    for (let j = 0; j < picked.length; j++) {
+      checkCancel();
+      const { i } = picked[j];
+      const [a, b] = secs[i];
+      status(`Part ${i + 1} script ရေးနေပါတယ်… (${j + 1}/${picked.length} · ဇာတ်ကား ${fmt(a)}–${fmt(b)})`, j / picked.length);
+      const js = await generateJSON([clipPart(src, a, b)], buildPrompt(mode, src.hasClips, src.factor, [a, b], { i, n: secs.length, summary }));
+      const sc = normalizeScript(js, mode, src.hasClips, { factor: src.factor, range: mode === 'dub' ? [a, b] : null, clip: [a, b], section: mode === 'recap' ? [a, b] : null, allowEmpty: mode === 'dub' });
+      if (mode === 'dub') sc.range = [a, b];
+      if (mode === 'recap' && js.summary) summary = String(js.summary);
+      title = title || sc.title;
+      sc.title = title;
+      S.parts.push({ label: `Part ${i + 1}`, script: sc });
+      renderPartTabs();
+      if (j === 0) selectPart(0, true);
+    }
+  }
+  selectPart(0, true);
+  const n = S.parts.length;
+  status(n > 1 ? `✅ Script ရပါပြီ — Part ${n} ပိုင်း` : `✅ Script ရပါပြီ — အပိုင်း ${S.script.segments.length} ခု`, 1);
+}
+function renderPartTabs() {
+  const box = $('#partTabs');
+  const multi = S.parts.length > 1 || (S.parts[0] && S.parts[0].label);
+  box.hidden = !multi;
+  $('#btnRenderAll').hidden = !multi;
+  if (!multi) { box.innerHTML = ''; return; }
+  box.innerHTML = S.parts.map((p, i) => `<button type="button" data-part="${i}" class="${i === S.cur ? 'on' : ''}${S.results[i] ? ' done' : ''}">${esc(p.label)}</button>`).join('');
+}
+function selectPart(i, noRead) {
+  if (!noRead) readEdits();
+  S.cur = i;
+  S.script = S.parts[i].script;
+  renderPartTabs();
+  renderEditor();
+  $('#btnRender').textContent = S.parts.length > 1 ? `🎬 ${S.parts[i].label} ကို Render မယ်` : '🎬 အသံထုတ်ပြီး Video Render မယ်';
+}
+
+function renderEditor() {
+  const sc = S.script;
+  $('#scriptCard').hidden = false;
+  $('#title').value = sc.title;
+  const box = $('#segs');
+  box.innerHTML = sc.segments.map((s, i) => {
+    const time = sc.mode === 'dub' ? `${fmt(s.start)}–${fmt(s.end)}` : (sc.hasClips ? `🎞 ${fmt(s.cs)}–${fmt(s.ce)}` : '');
+    const spk = sc.mode === 'dub'
+      ? `<select data-spk="${i}"><option value="male"${s.speaker === 'male' ? ' selected' : ''}>♂ အမျိုးသား</option><option value="female"${s.speaker === 'female' ? ' selected' : ''}>♀ အမျိုးသမီး</option></select>`
+      : '';
+    return `<div class="seg" data-i="${i}"><div class="seghead"><span>#${i + 1} ${time}</span><span style="display:flex;gap:6px;align-items:center">${spk}<button class="x" type="button" data-del="${i}" aria-label="ဖျက်">✕</button></span></div><textarea data-txt="${i}">${esc(s.text)}</textarea></div>`;
+  }).join('');
+  const chars = sc.segments.reduce((a, s) => a + s.text.length, 0);
+  const part = S.parts[S.cur] || {};
+  const rg = sc.range ? `<span class="pill">🎞 ${fmt(sc.range[0])}–${sc.range[1] < 1e8 ? fmt(sc.range[1]) : 'အဆုံး'}</span>` : '';
+  $('#scriptMeta').innerHTML = (part.label ? `<span class="pill">${esc(part.label)}</span>` : '') + rg + `<span class="pill">${sc.segments.length} ကြောင်း</span><span class="pill">${chars} လုံး</span>` + (sc.hasClips ? '' : '<span class="pill">ကတ် video</span>') + (!sc.segments.length ? '<span class="pill">စကားပြော မပါ</span>' : '');
+  showBgBox();
+}
+function readEdits() {
+  const sc = S.script; if (!sc) return;
+  sc.title = $('#title').value.trim();
+  $$('[data-txt]').forEach(t => { const s = sc.segments[+t.dataset.txt]; if (s) s.text = t.value.trim(); });
+  $$('[data-spk]').forEach(t => { const s = sc.segments[+t.dataset.spk]; if (s) s.speaker = t.value; });
+  sc.segments = sc.segments.filter(s => s.text);
+}
+
+async function makeVoices() {
+  const sc = S.script;
+  if (!sc) throw new Error('Script မရှိသေးပါ');
+  if (sc.mode === 'split') return;
+  if (!sc.segments.length) { if (sc.mode === 'dub' && sc.hasClips) return; throw new Error('Script ထဲမှာ စာမရှိပါ'); }
+  const style = styleFor(sc.mode);
+  const model = opt('ttsModel').trim();
+  const jobs = sc.segments.map(s => {
+    const voice = sc.mode === 'dub' ? (s.speaker === 'female' ? opt('femaleVoice') : opt('maleVoice')) : opt('narrVoice');
+    return { s, voice, k: [model, voice, style, s.text].join('|') };
+  }).filter(j => !(j.s.buf && j.s.k === j.k));
+  let done = 0;
+  status(`အသံထုတ်နေပါတယ် 0/${jobs.length}`, 0);
+  await pool(jobs, 3, async j => {
+    checkCancel();
+    try { j.s.buf = await tts(j.s.text, j.voice, style); }
+    catch (e) { if (S.cancel) throw e; throw new Error(`အပိုင်း #${sc.segments.indexOf(j.s) + 1} အသံထုတ်လို့ မရပါ: ${e.message}`); }
+    j.s.k = j.k;
+    done++;
+    status(`အသံထုတ်နေပါတယ် ${done}/${jobs.length}`, done / jobs.length);
+  });
+}
+
+/* ============ timeline ============ */
+function dubPlan(segs) {
+  let cursor = 0;
+  return segs.map((s, i) => {
+    const next = segs[i + 1];
+    const st = Math.max(s.start, cursor);
+    const avail = Math.max(0.6, (next ? next.start : s.end + 1.5) - st);
+    const d = s.buf.duration;
+    const rate = Math.min(1.15, Math.max(1, d / avail));
+    const dur = d / rate;
+    cursor = st + dur + 0.05;
+    return { s, st, rate, dur };
+  });
+}
+function seqPlan(segs) {
+  let t = 0;
+  return segs.map(s => { const st = t; t += s.buf.duration + GAP; return { s, st, rate: 1, dur: s.buf.duration }; });
+}
+async function buildVoiceWav() {
+  const sc = S.script;
+  const plan = sc.mode === 'dub' ? dubPlan(sc.segments) : seqPlan(sc.segments);
+  const off = sc.mode === 'dub' ? Math.max(0, Math.min(...plan.map(p => p.st)) - 0.5) : 0;
+  const rate = 24000;
+  const total = plan.reduce((a, p) => Math.max(a, p.st + p.dur), 0) - off + 0.5;
+  const O = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const oc = new O(1, Math.ceil(total * rate), rate);
+  for (const p of plan) { const src = oc.createBufferSource(); src.buffer = p.s.buf; src.playbackRate.value = p.rate; src.connect(oc.destination); src.start(p.st - off); }
+  const rendered = await new Promise((res, rej) => { const pr = oc.startRendering(); if (pr && pr.then) pr.then(res, rej); else oc.oncomplete = e => res(e.renderedBuffer); });
+  return encodeWav(rendered.getChannelData(0), rate);
+}
+function encodeWav(f32, rate) {
+  const n = f32.length, buf = new ArrayBuffer(44 + n * 2), dv = new DataView(buf);
+  const w = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+  w(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt ');
+  dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, rate, true);
+  dv.setUint32(28, rate * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) { const s = Math.max(-1, Math.min(1, f32[i])); dv.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true); }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+/* ============ text layout ============ */
+const segmenter = (typeof Intl !== 'undefined' && Intl.Segmenter) ? (() => { try { return new Intl.Segmenter('my', { granularity: 'word' }); } catch (e) { return null; } })() : null;
+const graphemer = (typeof Intl !== 'undefined' && Intl.Segmenter) ? (() => { try { return new Intl.Segmenter('my', { granularity: 'grapheme' }); } catch (e) { return null; } })() : null;
+function tokens(text) {
+  if (segmenter) return [...segmenter.segment(text)].map(x => x.segment);
+  return text.split(/(\s+)/).filter(Boolean);
+}
+function graphemes(text) {
+  if (graphemer) return [...graphemer.segment(text)].map(x => x.segment);
+  // fallback: keep Myanmar combining marks/medials with their base
+  return text.match(/[က-႟][ါ-ှၖ-ၙၞ-ၠၢ-ၤၧ-ၭၱ-ၴႂ-ႍႏႚ-ႝ္်]*|./gsu) || [];
+}
+function wrapLines(ctx, text, maxW) {
+  const lines = []; let cur = '';
+  const push = tok => {
+    const test = cur + tok;
+    if (ctx.measureText(test).width <= maxW || !cur.trim()) {
+      if (ctx.measureText(test).width > maxW && !cur.trim()) {
+        // single token too long → break by grapheme
+        for (const g of graphemes(tok)) { if (ctx.measureText(cur + g).width > maxW && cur) { lines.push(cur.trim()); cur = g; } else cur += g; }
+      } else cur = test;
+    } else { lines.push(cur.trim()); cur = tok.replace(/^\s+/, ''); if (ctx.measureText(cur).width > maxW) { const t = cur; cur = ''; push(t); } }
+  };
+  for (const tok of tokens(text)) push(tok);
+  if (cur.trim()) lines.push(cur.trim());
+  return lines;
+}
+function splitSentences(text) {
+  return text.replace(/([။၊.!?！？])\s*/g, '$1\n').split('\n').map(s => s.trim()).filter(Boolean);
+}
+function subChunks(text, dur, maxChars) {
+  maxChars = maxChars || 64;
+  const parts = [];
+  for (const s of splitSentences(text)) {
+    if (s.length <= maxChars) { parts.push(s); continue; }
+    // balanced split so no tiny leftover piece
+    const k = Math.ceil(s.length / maxChars), target = s.length / k;
+    let cur = '', made = 0;
+    for (const t of tokens(s)) {
+      cur += t;
+      if (cur.trim().length >= target && made < k - 1) { parts.push(cur.trim()); cur = ''; made++; }
+    }
+    if (cur.trim()) parts.push(cur.trim());
+  }
+  const merged = [];
+  for (const p of parts) { const last = merged[merged.length - 1]; if (last && (last + ' ' + p).length <= maxChars * 0.8) merged[merged.length - 1] = last + ' ' + p; else merged.push(p); }
+  const total = merged.reduce((a, p) => a + p.length, 0) || 1;
+  let t = 0;
+  return merged.map(p => { const d = dur * p.length / total; const c = { t0: t, t1: t + d, text: p }; t += d; return c; });
+}
+function subAt(chunks, t) { for (const c of chunks) if (t >= c.t0 && t < c.t1) return c.text; return t >= 0 && chunks.length && t < chunks[chunks.length - 1].t1 + 0.3 ? chunks[chunks.length - 1].text : ''; }
+
+/* ============ drawing ============ */
+function dims() {
+  const r = +opt('resolution'), a = opt('aspect');
+  let w, h;
+  if (a === '9:16') { w = r; h = Math.round(r * 16 / 9); }
+  else if (a === '1:1') { w = h = r; }
+  else { h = r; w = Math.round(r * 16 / 9); }
+  return [w & ~1, h & ~1];
+}
+function rr(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x, y, w, h, r);
+  else { ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+}
+function drawMedia(ctx, src, sw, sh, W, H, fit) {
+  if (!sw || !sh) return;
+  const cover = Math.max(W / sw, H / sh);
+  const sc = fit === 'cover' ? cover : Math.min(W / sw, H / sh);
+  const dw = sw * sc, dh = sh * sc;
+  if (fit !== 'cover' && (W - dw > 2 || H - dh > 2)) {
+    ctx.save();
+    ctx.globalAlpha = 0.4;
+    try { ctx.filter = 'blur(' + Math.round(Math.min(W, H) / 30) + 'px)'; } catch (e) {}
+    ctx.drawImage(src, (W - sw * cover) / 2, (H - sh * cover) / 2, sw * cover, sh * cover);
+    ctx.restore();
+  }
+  ctx.drawImage(src, (W - dw) / 2, (H - dh) / 2, dw, dh);
+}
+function drawSub(ctx, text, W, H) {
+  if (!text) return;
+  const fs = Math.round(Math.min(W, H) * 0.05);
+  ctx.font = `700 ${fs}px ${FONT}`;
+  const lines = wrapLines(ctx, text, W * 0.86).slice(0, 3);
+  const lh = fs * 1.6;
+  const bw = Math.min(W * 0.94, Math.max(...lines.map(l => ctx.measureText(l).width)) + fs * 1.2);
+  const bh = lines.length * lh + fs * 0.5;
+  const y0 = H - bh - H * 0.06;
+  ctx.fillStyle = 'rgba(0,0,0,0.6)';
+  rr(ctx, (W - bw) / 2, y0, bw, bh, fs * 0.4); ctx.fill();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = '#fff';
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, y0 + fs * 0.25 + lh * (i + 0.5)));
+}
+function drawWatermark(ctx, W, H) {
+  const t = opt('watermark').trim(); if (!t) return;
+  const fs = Math.round(Math.min(W, H) * 0.035);
+  ctx.font = `700 ${fs}px ${FONT}`;
+  ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  const w = ctx.measureText(t).width + fs * 1.2, h = fs * 1.9, x = W * 0.03, y = H * 0.035;
+  ctx.fillStyle = 'rgba(0,0,0,0.45)'; rr(ctx, x, y, w, h, h / 2); ctx.fill();
+  ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillText(t, x + fs * 0.6, y + h / 2 + 1);
+}
+function drawCard(R) {
+  const { ctx, W, H } = R;
+  const bg = R.bg;
+  if (bg) drawMedia(ctx, bg, bg.naturalWidth, bg.naturalHeight, W, H, 'cover');
+  else {
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#101a33'); g.addColorStop(1, '#3a0d12');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const t = performance.now() / 1000;
+    ctx.save(); ctx.globalAlpha = 0.08; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+    for (let i = 0; i < 6; i++) { const r = (Math.min(W, H) * 0.15) * (i + 1) + (t * 30 % (Math.min(W, H) * 0.15)); ctx.beginPath(); ctx.arc(W * 0.85, H * 0.2, r, 0, Math.PI * 2); ctx.stroke(); }
+    ctx.restore();
+  }
+  ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.fillRect(0, 0, W, H);
+  const fs = Math.round(Math.min(W, H) * 0.045);
+  // badge
+  const isMy = opt('outLang') === 'my';
+  ctx.font = `800 ${fs}px ${FONT}`;
+  const badge = isMy ? 'သတင်း' : 'NEWS';
+  const bw = ctx.measureText(badge).width + fs * 1.4, bh = fs * 2, bx = W * 0.06, by = H * 0.3;
+  ctx.fillStyle = '#e8262d'; rr(ctx, bx, by, bw, bh, fs * 0.3); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(badge, bx + fs * 0.7, by + bh / 2 + 1);
+  // headline
+  const hs = Math.round(Math.min(W, H) * 0.07);
+  ctx.font = `800 ${hs}px ${FONT}`;
+  const lines = wrapLines(ctx, R.title || '', W * 0.86).slice(0, 4);
+  lines.forEach((l, i) => { ctx.fillStyle = '#fff'; ctx.fillText(l, W * 0.06, by + bh + hs * 1.1 + i * hs * 1.55); });
+  // progress line
+  ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.fillRect(0, H - 6, W, 6);
+  ctx.fillStyle = '#e8262d'; ctx.fillRect(0, H - 6, W * (R.prog || 0), 6);
+}
+function drawFrame(R) {
+  const { ctx, W, H, v } = R;
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H);
+  if (R.kind === 'video') drawMedia(ctx, v, v.videoWidth, v.videoHeight, W, H, opt('fit'));
+  else drawCard(R);
+  drawWatermark(ctx, W, H);
+  if (R.label) drawPartBadge(ctx, R.label, W, H);
+  if (opt('subs')) drawSub(ctx, R.sub, W, H);
+}
+function drawPartBadge(ctx, label, W, H) {
+  const fs = Math.round(Math.min(W, H) * 0.035);
+  ctx.font = `800 ${fs}px ${FONT}`;
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const t = label.toUpperCase();
+  const w = ctx.measureText(t).width + fs * 1.4, h = fs * 1.9, x = W * 0.97 - w, y = H * 0.035;
+  ctx.fillStyle = 'rgba(232,38,45,0.9)'; rr(ctx, x, y, w, h, h / 2); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillText(t, x + w / 2, y + h / 2 + 1);
+}
+
+/* ============ render ============ */
+function pickMime() {
+  if (!window.MediaRecorder) return null;
+  const c = ['video/mp4;codecs="avc1.42E01E,mp4a.40.2"', 'video/mp4;codecs=avc1', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm'];
+  for (const m of c) { try { if (MediaRecorder.isTypeSupported(m)) return m; } catch (e) {} }
+  return '';
+}
+function waitEvent(el, ev, ms) { return new Promise(res => { let done = false; const f = () => { if (done) return; done = true; el.removeEventListener(ev, f); res(); }; el.addEventListener(ev, f); setTimeout(f, ms); }); }
+async function seek(v, t) {
+  t = Math.max(0, Math.min((v.duration || t + 1) - 0.1, t));
+  if (Math.abs(v.currentTime - t) < 0.04) return;
+  const p = waitEvent(v, 'seeked', 5000);
+  v.currentTime = t;
+  await p;
+}
+async function ensureMeta(v) { if (v.readyState >= 1) return; await waitEvent(v, 'loadedmetadata', 10000); }
+let MES = null;
+function getMES(ac, v) { if (!MES) MES = ac.createMediaElementSource(v); return MES; }
+
+async function doRender() {
+  const sc = S.script;
+  if (!sc) throw new Error('Script မရှိသေးပါ');
+  if (!window.MediaRecorder) throw new Error('ဒီ browser မှာ video render လုပ်လို့ မရပါ (iOS 14.5 အထက် Safari ကို သုံးပါ)');
+  const [W, H] = dims();
+  const cv = $('#cv'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  $('#renderCard').hidden = false;
+  $('#renderCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  try { await document.fonts.load(`700 20px "Noto Sans Myanmar"`); } catch (e) {}
+
+  const ac = getAC();
+  if (ac.state !== 'running') await ac.resume().catch(() => {});
+  const dest = ac.createMediaStreamDestination();
+  const narr = ac.createGain(); narr.gain.value = 1; narr.connect(dest);
+
+  const useVideo = sc.hasClips && !!S.file;
+  const v = $('#vid');
+  let og = null;
+  if (useVideo) {
+    await ensureMeta(v);
+    const vol = sc.mode === 'dub' ? (+opt('origVol') / 100) : sc.mode === 'split' ? 1 : 0;
+    v.muted = vol === 0;
+    if (vol > 0) {
+      const node = getMES(ac, v);
+      try { node.disconnect(); } catch (e) {}
+      og = ac.createGain(); og.gain.value = vol;
+      node.connect(og); og.connect(dest);
+    } else if (MES) { try { MES.disconnect(); } catch (e) {} }
+  }
+
+  const label = (S.parts[S.cur] || {}).label || '';
+  const R = { ctx, W, H, v, kind: useVideo ? 'video' : 'card', title: sc.title, label, sub: '', prog: 0, running: true, rec: null, bg: S.bgImg || (S.parts[S.cur] || {}).bgImg || null };
+  const vstream = cv.captureStream ? cv.captureStream(30) : null;
+  if (!vstream) throw new Error('ဒီ browser က canvas recording မထောက်ပံ့ပါ');
+  const tracks = [...vstream.getVideoTracks(), ...dest.stream.getAudioTracks()];
+  const mime = pickMime();
+  const br = { 480: 2.5e6, 720: 5e6, 1080: 9e6 }[opt('resolution')] || 5e6;
+  const rec = new MediaRecorder(new MediaStream(tracks), mime ? { mimeType: mime, videoBitsPerSecond: br, audioBitsPerSecond: 160000 } : {});
+  R.rec = rec;
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(r => { rec.onstop = r; });
+
+  const loop = () => { if (!R.running) return; drawFrame(R); requestAnimationFrame(loop); };
+  if (useVideo && sc.mode !== 'dub' && sc.segments.length) { await seek(v, sc.segments[0].cs); }
+  if (useVideo && (sc.mode === 'dub' || sc.mode === 'split')) { await seek(v, sc.range ? sc.range[0] : 0); }
+  drawFrame(R); requestAnimationFrame(loop);
+
+  let wake = null;
+  try { if (navigator.wakeLock) wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+  rec.start(1000);
+  try {
+    if (sc.mode === 'split') await playSplit(R);
+    else if (sc.mode === 'dub' && useVideo) await playDub(R, ac, narr);
+    else if (sc.mode === 'dub') await playCardDub(R, ac, narr);
+    else await playSeq(R, ac, narr, useVideo);
+    await sleep(500);
+  } finally {
+    R.running = false;
+    try { v.pause(); } catch (e) {}
+    if (rec.state !== 'inactive') rec.stop();
+    await stopped;
+    vstream.getTracks().forEach(t => t.stop());
+    try { narr.disconnect(); if (og) og.disconnect(); } catch (e) {}
+    try { wake && wake.release(); } catch (e) {}
+  }
+  const type = (rec.mimeType || mime || 'video/mp4').split(';')[0];
+  const blob = new Blob(chunks, { type });
+  if (!blob.size) throw new Error('Video ထွက်မလာပါ — ထပ်စမ်းကြည့်ပါ');
+  return blob;
+}
+
+async function waitAudio(ac, t0, dur, onTick) {
+  const w0 = performance.now();
+  while (true) {
+    checkCancel();
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+    const t = ac.currentTime - t0;
+    const wall = (performance.now() - w0) / 1000;
+    if (t >= dur || wall > dur + 6) break;
+    onTick(Math.max(0, t));
+    await sleep(40);
+  }
+}
+async function playSeq(R, ac, narr, useVideo) {
+  const segs = S.script.segments, v = R.v;
+  const total = segs.reduce((a, s) => a + s.buf.duration + GAP, 0);
+  let done = 0;
+  for (let i = 0; i < segs.length; i++) {
+    checkCancel();
+    const s = segs[i], d = s.buf.duration;
+    if (useVideo) {
+      if (i > 0) {
+        try { if (R.rec.state === 'recording') R.rec.pause(); } catch (e) {}
+        v.pause();
+        await seek(v, s.cs);
+        drawFrame(R);
+        await sleep(60);
+        try { if (R.rec.state === 'paused') R.rec.resume(); } catch (e) {}
+      }
+      const clipLen = Math.max(0.5, s.ce - s.cs);
+      v.playbackRate = Math.max(0.6, Math.min(1, clipLen / (d + GAP)));
+      try { await v.play(); } catch (e) { throw new Error('Video ဖွင့်လို့ မရပါ: ' + e.message); }
+    }
+    const src = ac.createBufferSource(); src.buffer = s.buf; src.connect(narr);
+    const chunks = subChunks(s.text, d);
+    const t0 = ac.currentTime + 0.03;
+    src.start(t0);
+    await waitAudio(ac, t0, d + GAP, t => {
+      R.sub = subAt(chunks, t);
+      R.prog = (done + t) / total;
+      status(`Video render လုပ်နေပါတယ်… ${fmt(done + t)} / ${fmt(total)}`, R.prog);
+    });
+    done += d + GAP;
+  }
+  R.sub = '';
+}
+async function playDub(R, ac, narr) {
+  const v = R.v, segs = S.script.segments;
+  const plan = dubPlan(segs).map(p => ({ ...p, chunks: subChunks(p.s.text, p.dur), started: false }));
+  const lastEnd = plan.reduce((a, p) => Math.max(a, p.st + p.dur), 0);
+  const from = S.script.range ? S.script.range[0] : 0;
+  const to = S.script.range ? Math.min(S.script.range[1], v.duration || Infinity) : (v.duration || 0);
+  v.playbackRate = 1;
+  try { await v.play(); } catch (e) { throw new Error('Video ဖွင့်လို့ မရပါ: ' + e.message); }
+  const end = Math.max(to, lastEnd) + 0.3;
+  let endedAt = null;
+  while (true) {
+    checkCancel();
+    if (ac.state !== 'running') ac.resume().catch(() => {});
+    let t;
+    if (v.ended || (v.duration && v.currentTime >= v.duration - 0.05)) { if (endedAt == null) endedAt = performance.now(); t = (v.duration || 0) + (performance.now() - endedAt) / 1000; }
+    else t = v.currentTime;
+    for (const p of plan) {
+      if (!p.started && t >= p.st) {
+        p.started = true;
+        const src = ac.createBufferSource(); src.buffer = p.s.buf; src.playbackRate.value = p.rate; src.connect(narr);
+        const late = Math.max(0, t - p.st);
+        if (late < p.dur - 0.2) src.start(ac.currentTime + 0.01, late * p.rate);
+      }
+    }
+    const cur = plan.find(p => t >= p.st && t < p.st + p.dur + 0.2);
+    R.sub = cur ? subAt(cur.chunks, t - cur.st) : '';
+    R.prog = (t - from) / (end - from);
+    status(`Video render လုပ်နေပါတယ်… ${fmt(t - from)} / ${fmt(end - from)}`, R.prog);
+    if (t >= end) break;
+    await sleep(30);
+  }
+  R.sub = '';
+}
+
+async function playCardDub(R, ac, narr) {
+  const plan = dubPlan(S.script.segments).map(p => ({ ...p, chunks: subChunks(p.s.text, p.dur) }));
+  if (!plan.length) return;
+  const off = Math.max(0, Math.min(...plan.map(p => p.st)) - 0.5);
+  const end = plan.reduce((a, p) => Math.max(a, p.st + p.dur), 0) - off + 0.5;
+  const t0 = ac.currentTime + 0.1;
+  const srcs = plan.map(p => { const src = ac.createBufferSource(); src.buffer = p.s.buf; src.playbackRate.value = p.rate; src.connect(narr); src.start(t0 + p.st - off); return src; });
+  try {
+    await waitAudio(ac, t0, end, t => {
+      const cur = plan.find(p => t >= p.st - off && t < p.st - off + p.dur + 0.2);
+      R.sub = cur ? subAt(cur.chunks, t - (cur.st - off)) : '';
+      R.prog = t / end;
+      status(`Video render လုပ်နေပါတယ်… ${fmt(t)} / ${fmt(end)}`, R.prog);
+    });
+  } finally { srcs.forEach(s => { try { s.stop(); } catch (e) {} }); }
+  R.sub = '';
+}
+
+/* ============ subtitles (SRT) ============ */
+function srtTime(t) {
+  const ms = Math.max(0, Math.round(t * 1000));
+  const p = (n, l) => String(n).padStart(l || 2, '0');
+  return `${p(Math.floor(ms / 3600000))}:${p(Math.floor(ms % 3600000 / 60000))}:${p(Math.floor(ms % 60000 / 1000))},${p(ms % 1000, 3)}`;
+}
+function buildSrt() {
+  const sc = S.script;
+  const voiced = sc.segments.every(s => s.buf);
+  let items;
+  if (sc.mode === 'dub') {
+    // times match the ORIGINAL video, so the file can be used with the original
+    items = voiced ? dubPlan(sc.segments).map(p => ({ st: p.st, dur: p.dur, text: p.s.text }))
+                   : sc.segments.map(s => ({ st: s.start, dur: Math.max(0.8, s.end - s.start), text: s.text }));
+  } else {
+    let t = 0;
+    items = sc.segments.map(s => { const dur = voiced ? s.buf.duration : Math.max(1.5, s.text.length / 12); const it = { st: t, dur, text: s.text }; t += dur + GAP; return it; });
+  }
+  let n = 0, out = '';
+  for (const it of items) for (const c of subChunks(it.text, it.dur)) {
+    out += `${++n}\n${srtTime(it.st + c.t0)} --> ${srtTime(it.st + c.t1)}\n${c.text}\n\n`;
+  }
+  return out;
+}
+
+/* ============ movie search (Gemini + Google Search) ============ */
+function ytId(u) { const n = normYouTube(u); return n ? n.split('v=')[1] : null; }
+function checkThumb(id) {
+  return new Promise(res => {
+    const img = new Image(); let done = false;
+    const fin = v => { if (!done) { done = true; res(v); } };
+    img.onload = () => fin(img.naturalWidth > 120);
+    img.onerror = () => fin(false);
+    setTimeout(() => fin(false), 8000);
+    img.src = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+  });
+}
+async function searchMovies(q) {
+  const prompt = `Use Google Search to find YouTube videos for this request: "${q}".
+The user is a Myanmar movie-recap creator looking for movies or episodes to recap.
+Find up to 10 relevant videos on YouTube. Prefer full-length videos uploaded by official channels or rights holders (film studios, official streaming channels such as iQIYI, Youku, Tencent Video / WeTV, Mango TV, official distributors).
+Only include YouTube URLs that you actually found in the search results. Never invent or guess video IDs.
+Return ONLY JSON: {"results":[{"title": string (original title, plus a Burmese title if known), "url": "https://www.youtube.com/watch?v=...", "channel": string, "official": boolean, "duration": string, "desc": string (one short sentence in Burmese about the story)}]}`;
+  const models = uniq([opt('textModel').trim(), ...TEXT_FALLBACKS]);
+  let lastErr;
+  for (const model of models) {
+    try {
+      const r = await gfetch(`/v1beta/models/${model}:generateContent`, {
+        contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        tools: [{ google_search: {} }],
+        generationConfig: { temperature: 0.3 }
+      }, { label: 'ရှာဖွေ: ', busyRetries: 1 });
+      const c = r.candidates && r.candidates[0];
+      const text = ((c && c.content && c.content.parts) || []).filter(p => p.text && !p.thought).map(p => p.text).join('');
+      const js = extractJSON(text);
+      return Array.isArray(js) ? js : (js.results || []);
+    } catch (e) { lastErr = e; if (isModelMissing(e) || e.busy || e.quotaZero) continue; throw e; }
+  }
+  throw lastErr || new Error('ရှာလို့ မရပါ');
+}
+function renderResults(list) {
+  const box = $('#searchResults');
+  if (!list.length) { box.innerHTML = '<p class="hint">ရလဒ် မတွေ့ပါ — စကားလုံး ပြောင်းရှာကြည့်ပါ</p>'; return; }
+  box.innerHTML = list.map((r, i) => `<div class="res" data-r="${i}">
+    <img src="https://i.ytimg.com/vi/${r.id}/mqdefault.jpg" alt="">
+    <div style="min-width:0;flex:1">
+      <div class="t">${esc(r.title || 'Video')}</div>
+      <div class="m">${esc(r.channel || '')}${r.duration ? ' · ' + esc(r.duration) : ''}${r.official ? ' · ✔ တရားဝင်' : ''}</div>
+      ${r.desc ? `<div class="m">${esc(r.desc)}</div>` : ''}
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button class="btn small" type="button" data-use="${i}">✅ ဒါသုံးမယ်</button>
+        <a class="btn sec small" href="${esc(r.url)}" target="_blank" rel="noopener" style="text-decoration:none">▶︎ ကြည့်မယ်</a>
+      </div>
+    </div></div>`).join('');
+}
+function updateYtPreview() {
+  const id = ytId($('#ytUrl').value);
+  $('#ytPreview').innerHTML = id ? `<div class="res"><img src="https://i.ytimg.com/vi/${id}/mqdefault.jpg" alt=""><div class="m" style="align-self:center">✔ YouTube link ရပါပြီ${S.file ? '<br>⚠️ Video file ရွေးထားလို့ file ကို အရင်သုံးပါမယ်' : ''}</div></div>` : '';
+}
+function clearFile() {
+  if (S.fileURL) URL.revokeObjectURL(S.fileURL);
+  S.file = null; S.fileURL = null; S.duration = 0; S.uploaded = null;
+  const v = $('#vid'); v.removeAttribute('src'); v.load();
+  $('#videoFile').value = '';
+  $('#fileInfo').textContent = '';
+  $('#btnClearFile').hidden = true;
+  updateYtPreview();
+}
+
+/* ============ AI background ============ */
+const IMG_MODELS = ['gemini-3.1-flash-image', 'gemini-2.5-flash-image', 'gemini-3.1-flash-lite-image'];
+function isCardMode(sc) { return !!sc && sc.mode !== 'split' && !(sc.hasClips && S.file); }
+function bgPrompt(sc) {
+  const text = sc.segments.slice(0, 6).map(s => s.text).join(' ').slice(0, 900);
+  const kind = sc.mode === 'news' ? 'a news story' : sc.mode === 'dub' ? 'a dubbed video' : 'a movie recap video';
+  return `Create a cinematic background image for ${kind}.
+Title: "${sc.title || ''}"
+Story / content (may be in Burmese): ${text}
+Match the mood, setting, era and genre of this content so it fits the video.
+Rules: wide cinematic composition, dramatic lighting, rich colours, keep the centre and lower third calm and slightly darker (subtitles go there).
+Absolutely NO text, letters, captions, logos or watermarks. Do NOT depict real, identifiable people or celebrities, and do NOT depict copyrighted or trademarked characters — use anonymous silhouettes or scenery instead.`;
+}
+function loadImg(src) {
+  return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('ပုံ ဖွင့်လို့ မရပါ')); im.src = src; });
+}
+async function aiBackground(sc) {
+  const ar = opt('aspect');
+  const prompt = bgPrompt(sc);
+  let lastErr = null;
+  for (const m of IMG_MODELS) {
+    for (const withCfg of [true, false]) {
+      checkCancel();
+      const gc = { responseModalities: ['IMAGE'] };
+      if (withCfg) gc.imageConfig = { aspectRatio: ar };
+      try {
+        const js = await gfetch(`/v1beta/models/${m}:generateContent`, { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: gc }, { retries: 3, busyRetries: 1, label: 'နောက်ခံပုံ: ', timeout: 90000 });
+        const parts = ((js.candidates || [])[0] || {}).content?.parts || [];
+        const p = parts.find(x => (x.inlineData || x.inline_data));
+        if (!p) { lastErr = new Error('ပုံ မပါလာပါ'); break; }
+        const d = p.inlineData || p.inline_data;
+        return await loadImg(`data:${d.mimeType || d.mime_type || 'image/png'};base64,${d.data}`);
+      } catch (e) {
+        if (S.cancel) throw e;
+        lastErr = e;
+        if (e.status === 400 && withCfg) continue; // retry without imageConfig
+        break; // next model
+      }
+    }
+  }
+  console.warn('AI background failed', lastErr);
+  return null;
+}
+async function ensureAiBg(i, force) {
+  const part = S.parts[i];
+  if (!part || S.bgImg || !opt('aiBg') || !isCardMode(part.script)) return;
+  const key = opt('aspect') + '|' + (part.script.title || '');
+  if (!force && part.bgImg && part.bgKey === key) return;
+  status(`${part.label ? part.label + ' — ' : ''}🎨 Video နဲ့ကိုက်တဲ့ နောက်ခံပုံ AI နဲ့ ဖန်တီးနေပါတယ်…`, null);
+  const img = await aiBackground(part.script);
+  if (img) { part.bgImg = img; part.bgKey = key; }
+  else if (!part.bgImg) status('⚠️ AI ပုံ မရလို့ (quota/model မရ) ပုံမှန် နောက်ခံနဲ့ ဆက်လုပ်ပါမယ်', null);
+  if (i === S.cur) showBgBox();
+}
+function showBgBox() {
+  const part = S.parts[S.cur];
+  const show = !!part && isCardMode(part.script) && opt('aiBg') && !S.bgImg;
+  $('#bgBox').hidden = !show;
+  if (!show) return;
+  if (part.bgImg) { $('#bgPrev').src = part.bgImg.src; $('#bgPrev').hidden = false; $('#bgPrevInfo').textContent = 'Render တဲ့အခါ ဒီပုံကို သုံးပါမယ်'; }
+  else { $('#bgPrev').hidden = true; $('#bgPrevInfo').textContent = 'Render နှိပ်ရင် AI က video နဲ့ကိုက်တဲ့ပုံ အလိုအလျောက် ဖန်တီးပါမယ်'; }
+}
+
+/* ============ unique file names ============ */
+function cleanName(t, d) { return (t || d).replace(/[\\/:*?"<>|]+/g, '').slice(0, 40).trim() || d; }
+function uniqueName(base, ext) {
+  const m = store.get('names', {});
+  const k = (base + '.' + ext).toLowerCase();
+  const n = m[k] == null ? 0 : m[k] + 1;
+  m[k] = n;
+  const keys = Object.keys(m);
+  if (keys.length > 300) for (const x of keys.slice(0, keys.length - 300)) delete m[x];
+  store.set('names', m);
+  return { name: n ? `${base} (${n}).${ext}` : `${base}.${ext}`, ver: n };
+}
+
+/* ============ results ============ */
+function addResult(i, blob) {
+  const part = S.parts[i];
+  const ext = /webm/.test(blob.type) ? 'webm' : 'mp4';
+  const base = cleanName(part.script.title, 'recap') + (part.label ? ' - ' + part.label : '');
+  const { name, ver } = uniqueName(base, ext);
+  if (S.results[i]) URL.revokeObjectURL(S.results[i].url);
+  S.results[i] = { blob, url: URL.createObjectURL(blob), name, ver, label: part.label || 'Video' };
+  renderResultList();
+  renderPartTabs();
+}
+function renderResultList() {
+  const keys = Object.keys(S.results).map(Number).sort((a, b) => a - b);
+  $('#resultCard').hidden = !keys.length;
+  $('#resultList').innerHTML = keys.map(k => {
+    const r = S.results[k];
+    return `<div class="seg"><div class="seghead"><b style="color:var(--text)">${esc(r.label)}${r.ver ? ` <span class="pill">ပြင်ဆင်မှု ${r.ver}</span>` : ''}</b><span>${mb(r.blob.size)} · ${esc(r.name)}</span></div>
+      <div class="stage" style="margin-top:0"><video src="${r.url}" controls playsinline preload="metadata"></video></div>
+      <div class="grid2"><button class="btn" type="button" data-share="${k}">📲 သိမ်းမယ်</button><button class="btn sec" type="button" data-dl="${k}">⬇️ Download</button></div></div>`;
+  }).join('');
+}
+function downloadBlob(blob, name) {
+  const a = document.createElement('a');
+  const u = URL.createObjectURL(blob);
+  a.href = u; a.download = name; a.rel = 'noopener';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 60000);
+}
+
+/* ============ flow ============ */
+async function run(fn) {
+  if (S.busy) return;
+  S.busy = true; S.cancel = false;
+  $('#btnGo').disabled = true; $('#btnRender').disabled = true;
+  $('#btnCancel').hidden = false;
+  try { await fn(); }
+  catch (e) { console.error(e); status('⚠️ ' + (e.message || e), null, true); }
+  finally {
+    S.busy = false;
+    $('#btnGo').disabled = false; $('#btnRender').disabled = false;
+    $('#btnCancel').hidden = true;
+  }
+}
+async function makeSplitParts() {
+  if (!S.file) throw new Error('ခွဲထုတ်ဖို့ video file ကို ရွေးပါ');
+  await ensureMeta($('#vid'));
+  const picked = pickedSections();
+  if (!picked.length) throw new Error('ထုတ်ချင်တဲ့ Part ကို အနည်းဆုံး တစ်ခု ရွေးပါ');
+  clearResults();
+  const title = (S.file.name || 'video').replace(/\.[^.]+$/, '').slice(0, 40);
+  S.parts = picked.map(({ sec, i }) => ({ label: `Part ${i + 1}`, script: { title, mode: 'split', hasClips: true, range: sec, segments: [] } }));
+  S.cur = 0; S.script = S.parts[0].script;
+  $('#scriptCard').hidden = true;
+}
+async function playSplit(R) {
+  const v = R.v, [a, b] = S.script.range;
+  v.playbackRate = 1;
+  try { await v.play(); } catch (e) { throw new Error('Video ဖွင့်လို့ မရပါ: ' + e.message); }
+  const len = b - a;
+  while (true) {
+    checkCancel();
+    if (v.paused && !v.ended) await v.play().catch(() => {});
+    const t = v.currentTime - a;
+    R.prog = t / len;
+    status(`${(S.parts[S.cur] || {}).label || ''} ထုတ်နေပါတယ်… ${fmt(t)} / ${fmt(len)}`, R.prog);
+    if (v.ended || v.currentTime >= b - 0.04) break;
+    await sleep(30);
+  }
+  v.pause();
+}
+async function renderPart(i) {
+  if (S.parts[i].script.mode === 'split') { S.cur = i; S.script = S.parts[i].script; }
+  else if (i !== S.cur) selectPart(i);
+  const sc = S.script;
+  if (!sc.segments.length && !sc.hasClips) return false;
+  await makeVoices();
+  await ensureAiBg(i);
+  status(`${S.parts[i].label ? S.parts[i].label + ' — ' : ''}Video render စတင်နေပါတယ်…`, 0);
+  const blob = await doRender();
+  addResult(i, blob);
+  return true;
+}
+async function voicesAndRender() {
+  readEdits();
+  await renderPart(S.cur);
+  $('#resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  status('✅ Video ပြီးပါပြီ! အောက်မှာ သိမ်းလို့ရပါပြီ', 1);
+}
+async function renderAll() {
+  if (S.script && S.script.mode !== 'split') readEdits();
+  const n = S.parts.length;
+  for (let i = 0; i < n; i++) {
+    checkCancel();
+    if (S.results[i]) continue; // already rendered
+    await renderPart(i);
+    if (n > 1) status(`${S.parts[i].label} ပြီးပါပြီ (${i + 1}/${n}) — အောက်မှာ သိမ်းလို့ရပါပြီ`, (i + 1) / n);
+  }
+  $('#resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  status(n > 1 ? `✅ Part ${n} ပိုင်းလုံး ပြီးပါပြီ! အောက်မှာ တစ်ခုချင်း သိမ်းပါ` : '✅ ပြီးပါပြီ! အောက်မှာ သိမ်းလို့ရပါပြီ', 1);
+}
+
+/* ============ events ============ */
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !S.busy) setMode(b.dataset.mode); });
+
+$('#videoFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  if (S.fileURL) URL.revokeObjectURL(S.fileURL);
+  S.file = f; S.fileURL = URL.createObjectURL(f); S.duration = 0;
+  const v = $('#vid'); v.src = S.fileURL; v.load();
+  $('#fileInfo').textContent = `🎞 ${f.name} · ${mb(f.size)}`;
+  $('#btnClearFile').hidden = false; S.uploaded = null; updateYtPreview();
+  const big = f.size > PROXY_FORCE ? ' · 📦 ကော်ပီအသေးနဲ့ ပို့ပါမယ်' : '';
+  $('#fileInfo').textContent += big;
+  v.onloadedmetadata = () => { S.duration = v.duration || 0; $('#movieLen').value = Math.round(S.duration / 60); updateLabels(); $('#fileInfo').textContent = `🎞 ${f.name} · ${mb(f.size)} · ${fmt(S.duration)}${big}`; };
+});
+$('#bgFile').addEventListener('change', e => {
+  const f = e.target.files[0]; if (!f) return;
+  const img = new Image();
+  img.onload = () => { S.bgImg = img; $('#bgInfo').textContent = '🖼 ' + f.name + ' (AI ပုံအစား ဒီပုံကို သုံးပါမယ်)'; $('#btnClearBg').hidden = false; showBgBox(); };
+  img.src = URL.createObjectURL(f);
+});
+$('#btnClearBg').addEventListener('click', () => {
+  S.bgImg = null; $('#bgFile').value = ''; $('#bgInfo').textContent = ''; $('#btnClearBg').hidden = true; showBgBox();
+});
+$('#aiBg').addEventListener('change', () => showBgBox());
+$('#btnBg').addEventListener('click', () => {
+  run(async () => { readEdits(); await ensureAiBg(S.cur, true); status(S.parts[S.cur].bgImg ? '✅ ပုံအသစ် ရပါပြီ' : '⚠️ AI ပုံ မရပါ — ခဏနေ ပြန်စမ်းပါ', 100); });
+});
+
+$('#btnGo').addEventListener('click', () => {
+  unlockMedia();
+  run(async () => {
+    S.script = null;
+    $('#scriptCard').hidden = true;
+    if (S.mode === 'split') { await makeSplitParts(); await renderAll(); return; }
+    await makeScript();
+    if (opt('oneClick')) { if (S.parts.length > 1) await renderAll(); else await voicesAndRender(); }
+    else $('#scriptCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+$('#btnRender').addEventListener('click', () => { unlockMedia(); run(voicesAndRender); });
+$('#btnRenderAll').addEventListener('click', () => { unlockMedia(); run(renderAll); });
+$('#chips').addEventListener('click', e => {
+  const b = e.target.closest('[data-chip]'); if (!b || S.busy) return;
+  const i = +b.dataset.chip;
+  if (S.pick.has(i)) S.pick.delete(i); else S.pick.add(i);
+  renderPicker();
+});
+$('#pickAll').addEventListener('click', () => { if (S.busy) return; S.pick = new Set(currentSections().map((_, i) => i)); renderPicker(); });
+$('#pickNone').addEventListener('click', () => { if (S.busy) return; S.pick = new Set(); renderPicker(); });
+$('#partTabs').addEventListener('click', e => { const b = e.target.closest('[data-part]'); if (b && !S.busy) selectPart(+b.dataset.part); });
+$('#btnCancel').addEventListener('click', () => { S.cancel = true; if (S.xhr) try { S.xhr.abort(); } catch (e) {} if (S.fetchAbort) try { S.fetchAbort.abort(); } catch (e) {} });
+
+$('#segs').addEventListener('click', e => {
+  const b = e.target.closest('[data-del]'); if (!b || S.busy) return;
+  readEdits();
+  S.script.segments.splice(+b.dataset.del, 1);
+  renderEditor();
+});
+
+$('#btnTestKey').addEventListener('click', () => run(async () => {
+  status('Key စစ်နေပါတယ်…', null);
+  const r = await gfetch('/v1beta/models?pageSize=200', null, { method: 'GET', retries: 1 });
+  const names = (r.models || []).map(m => m.name.replace('models/', ''));
+  const hasTts = names.some(n => /tts/.test(n));
+  status(`✅ Key အလုပ်လုပ်ပါတယ် — model ${names.length} ခု` + (hasTts ? '' : ' (TTS model မတွေ့ပါ)'), 1);
+}));
+
+$$('[data-preview]').forEach(b => b.addEventListener('click', () => {
+  unlockMedia();
+  run(async () => {
+    const voice = opt(b.dataset.preview);
+    status(`${voice} အသံ နမူနာ ထုတ်နေပါတယ်…`, null);
+    const sample = opt('outLang') === 'my' ? 'မင်္ဂလာပါ ခင်ဗျာ။ ဒီနေ့ ဇာတ်လမ်းလေးကို အတူတူ ကြည့်ကြရအောင်။' : "Hello everyone! Let's dive into today's story together.";
+    const buf = await tts(sample, voice, styleFor(S.mode));
+    const ac = getAC(); const s = ac.createBufferSource(); s.buffer = buf; s.connect(ac.destination); s.start();
+    status(`▶︎ ${voice}`, 1);
+  });
+}));
+
+async function shareResult(r) {
+  const file = new File([r.blob], r.name, { type: r.blob.type });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: r.name }); return; }
+  } catch (e) { if (e.name === 'AbortError') return; }
+  downloadBlob(r.blob, r.name);
+}
+$('#resultList').addEventListener('click', e => {
+  const sh = e.target.closest('[data-share]'), dl = e.target.closest('[data-dl]');
+  if (sh) shareResult(S.results[+sh.dataset.share]);
+  else if (dl) { const r = S.results[+dl.dataset.dl]; downloadBlob(r.blob, r.name); }
+});
+$('#btnWav').addEventListener('click', () => run(async () => {
+  if (!S.script || !S.script.segments.every(s => s.buf)) throw new Error('အသံ မထုတ်ရသေးပါ');
+  status('အသံဖိုင် ပြင်ဆင်နေပါတယ်…', null);
+  const wav = await buildVoiceWav();
+  const lb = (S.parts[S.cur] || {}).label;
+  downloadBlob(wav, uniqueName(cleanName(S.script.title, 'voice') + (lb ? ' - ' + lb : ''), 'wav').name);
+  status('✅ အသံဖိုင် ရပါပြီ', 1);
+}));
+$('#btnCopy').addEventListener('click', async () => {
+  if (!S.script) return;
+  readEdits();
+  const txt = (S.script.title ? S.script.title + '\n\n' : '') + S.script.segments.map(s => s.text).join('\n\n');
+  try { await navigator.clipboard.writeText(txt); status('📋 Script ကူးပြီးပါပြီ', 1); }
+  catch (e) { status('Copy လုပ်လို့ မရပါ', null, true); }
+});
+
+/* search & link events */
+let SEARCH = [];
+$('#searchQ').addEventListener('input', () => {
+  const q = $('#searchQ').value.trim() || 'chinese movie';
+  $('#ytSearchLink').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+});
+$('#btnSearch').addEventListener('click', () => run(async () => {
+  const q = $('#searchQ').value.trim() || 'တရုတ် ဇာတ်ကား (Chinese movie) full movie';
+  status('AI က YouTube ပေါ်မှာ ဇာတ်ကားတွေ ရှာနေပါတယ်…', null);
+  const raw = await searchMovies(q);
+  const seen = new Set();
+  const list = [];
+  for (const r of raw) { const id = ytId(r.url || ''); if (id && !seen.has(id)) { seen.add(id); list.push({ ...r, id, url: 'https://www.youtube.com/watch?v=' + id }); } }
+  status('Link တွေ မှန်မမှန် စစ်နေပါတယ်…', null);
+  const ok = await Promise.all(list.map(r => checkThumb(r.id)));
+  SEARCH = list.filter((r, i) => ok[i]);
+  renderResults(SEARCH);
+  status(SEARCH.length ? `✅ ${SEARCH.length} ကား တွေ့ပါတယ်` : 'ရလဒ် မတွေ့ပါ', SEARCH.length ? 1 : null);
+}));
+$('#searchResults').addEventListener('click', e => {
+  const b = e.target.closest('[data-use]'); if (!b) return;
+  const r = SEARCH[+b.dataset.use]; if (!r) return;
+  if (S.file) clearFile();
+  $('#ytUrl').value = r.url;
+  const ds = parseDur(r.duration); if (ds) { $('#movieLen').value = Math.round(ds / 60); updateLabels(); }
+  $$('#searchResults .res').forEach(el => el.classList.toggle('on', el.dataset.r === b.dataset.use));
+  updateYtPreview();
+  status('✅ Link ထည့်ပြီးပါပြီ — Mode ရွေးပြီး ② ကို ဆက်လုပ်ပါ', 1);
+});
+$('#ytUrl').addEventListener('input', updateYtPreview);
+$('#btnClearFile').addEventListener('click', clearFile);
+$('#btnSrt').addEventListener('click', () => {
+  if (!S.script) return;
+  readEdits();
+  downloadBlob(new Blob([buildSrt()], { type: 'text/plain' }), uniqueName(cleanName(S.script.title, 'subtitle') + ((S.parts[S.cur] || {}).label ? ' - ' + S.parts[S.cur].label : ''), 'srt').name);
+});
+
+/* ============ app icon ============ */
+(function makeIcon() {
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 180;
+    const x = c.getContext('2d');
+    const g = x.createLinearGradient(0, 0, 180, 180); g.addColorStop(0, '#ff5a36'); g.addColorStop(1, '#ffb02e');
+    x.fillStyle = g; x.fillRect(0, 0, 180, 180);
+    x.fillStyle = '#fff'; x.font = '800 110px -apple-system,system-ui,sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText('R', 90, 96);
+    $('#touchIcon').href = c.toDataURL('image/png');
+  } catch (e) {}
+})();
+
+function updateNet() {
+  const on = navigator.onLine !== false;
+  $('#netPill').textContent = on ? '🟢 Online' : '🔴 Offline';
+  $('#netPill').style.color = on ? '' : '#ffd0d8';
+}
+window.addEventListener('online', () => { updateNet(); if (!S.busy) status('🟢 Internet ပြန်ရပါပြီ', null); });
+window.addEventListener('offline', updateNet);
+updateNet();
+initOptions();
+setMode(S.mode);
+</script>
+</body>
+</html>
